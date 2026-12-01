@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f15">
+<title>PHYSICS AI</title>
+<style>
+:root {
+  --bg:#0b0f15;
+  --panel:#151d28;
+  --border:#293849;
+  --blue:#70c9f4;
+  --text:#edf3fa;
+  --muted:#9aabba;
+  --green:#7ed6b0;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.logo span { color:var(--blue); }
+.status { color:var(--green); font-size:11px; }
+main {
+  max-width:850px;
+  margin:auto;
+  padding:22px 16px;
+}
+h1 { font-size:29px; line-height:1.2; }
+h1 span { color:var(--blue); }
+p { color:var(--muted); line-height:1.6; }
+nav {
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  margin:22px 0;
+}
+button {
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:12px;
+  border-radius:10px;
+}
+nav button.active {
+  background:#193247;
+  color:var(--blue);
+  border-color:var(--blue);
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:16px;
+}
+label {
+  display:block;
+  font-size:13px;
+  margin:15px 0 7px;
+  color:#c3d0dc;
+}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  background:#0c131c;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--blue);
+}
+.primary {
+  width:100%;
+  margin-top:18px;
+  background:var(--blue);
+  color:#07131b;
+  font-weight:bold;
+  border:none;
+}
+.result {
+  display:none;
+  margin-top:20px;
+  background:#0c171e;
+  border:1px solid #285644;
+  padding:16px;
+  border-radius:12px;
+}
+.result.show { display:block; }
+.answer {
+  color:var(--green);
+  font-size:25px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.steps {
+  white-space:pre-line;
+  line-height:1.8;
+  font-size:14px;
+  color:#c5d1dd;
+}
+.page { display:none; }
+.page.active { display:block; }
+.formula {
+  display:block;
+  background:#0c131c;
+  border:1px solid var(--border);
+  padding:12px;
+  margin:10px 0;
+  border-radius:9px;
+  color:var(--blue);
+}
+#preview {
+  max-width:100%;
+  max-height:300px;
+  display:none;
+  margin-top:15px;
+  border-radius:12px;
+}
+footer {
+  text-align:center;
+  color:#657586;
+  font-size:11px;
+  padding:30px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PHYSICS <span>AI</span></div>
+  <div class="status" id="status">● ONLINE</div>
+</header>
+<main>
+<h1>Comprende la física.<br><span>Resuelve cualquier reto.</span></h1>
+<p>Herramientas de cálculo y aprendizaje de física.</p>
+<nav>
+  <button class="active" onclick="showPage('calculator',this)">Calculadora</button>
+  <button onclick="showPage('images',this)">Imágenes</button>
+  <button onclick="showPage('formulas',this)">Fórmulas</button>
+</nav>
+
+<section id="calculator" class="page active">
+<div class="card">
+<h3>Calculadora de ejercicios</h3>
+<p>Selecciona el tema y completa los datos conocidos.</p>
+<label>Tema de física</label>
+<select id="topic" onchange="renderFields()">
+<option value="kinematics">Cinemática</option>
+<option value="force">Segunda ley de Newton</option>
+<option value="weight">Peso</option>
+<option value="kinetic">Energía cinética</option>
+<option value="potential">Energía potencial</option>
+<option value="ohm">Ley de Ohm</option>
+<option value="power">Potencia</option>
+</select>
+<label>¿Qué deseas calcular?</label>
+<select id="unknown"></select>
+<div id="fields"></div>
+<button class="primary" onclick="solve()">RESOLVER EJERCICIO</button>
+<div class="result" id="result">
+<h3>Resultado</h3>
+<div class="answer" id="answer"></div>
+<div class="steps" id="steps"></div>
+</div>
+</div>
+</section>
+
+<section id="images" class="page">
+<div class="card">
+<h3>Detector de ejercicios</h3>
+<p>Sube una fotografía de tu ejercicio para reconocer el texto.</p>
+<input type="file" id="image" accept="image/*" capture="environment">
+<img id="preview">
+<button class="primary" onclick="readImage()">ANALIZAR IMAGEN</button>
+<label>Texto reconocido</label>
+<textarea id="recognized" rows="7" placeholder="Aquí aparecerá el ejercicio reconocido..."></textarea>
+<p id="ocrStatus">El reconocimiento de imágenes necesita conexión a Internet.</p>
+</div>
+</section>
+
+<section id="formulas" class="page">
+<div class="card">
+<h3>Biblioteca de fórmulas</h3>
+<strong>Cinemática</strong>
+<span class="formula">v = v₀ + a × t</span>
+<span class="formula">d = v₀ × t + ½ × a × t²</span>
+<strong>Dinámica</strong>
+<span class="formula">F = m × a</span>
+<span class="formula">P = m × g</span>
+<strong>Energía</strong>
+<span class="formula">Ec = ½ × m × v²</span>
+<span class="formula">Ep = m × g × h</span>
+<strong>Electricidad</strong>
+<span class="formula">V = I × R</span>
+<strong>Potencia</strong>
+<span class="formula">Potencia = Trabajo / Tiempo</span>
+</div>
+</section>
+</main>
+<footer>PHYSICS AI · Versión 1.0</footer>
+
+<script>
+const data = {
+kinematics:{
+fields:[['v0','Velocidad inicial (m/s)','0'],['a','Aceleración (m/s²)'],['t','Tiempo (s)'],['v','Velocidad final (m/s)'],['d','Desplazamiento (m)']],
+targets:['v','d','a','t'],
+units:{v:'m/s',d:'m',a:'m/s²',t:'s'}
+},
+force:{
+fields:[['m','Masa (kg)'],['a','Aceleración (m/s²)'],['F','Fuerza (N)']],
+targets:['F','m','a'],
+units:{F:'N',m:'kg',a:'m/s²'}
+},
+weight:{
+fields:[['m','Masa (kg)'],['g','Gravedad (m/s²)','9.8'],['P','Peso (N)']],
+targets:['P','m'],
+units:{P:'N',m:'kg'}
+},
+kinetic:{
+fields:[['m','Masa (kg)'],['v','Velocidad (m/s)'],['E','Energía cinética (J)']],
+targets:['E','m','v'],
+units:{E:'J',m:'kg',v:'m/s'}
+},
+potential:{
+fields:[['m','Masa (kg)'],['g','Gravedad (m/s²)','9.8'],['h','Altura (m)'],['E','Energía potencial (J)']],
+targets:['E','m','h'],
+units:{E:'J',m:'kg',h:'m'}
+},
+ohm:{
+fields:[['V','Voltaje (V)'],['I','Corriente (A)'],['R','Resistencia (Ω)']],
+targets:['V','I','R'],
+units:{V:'V',I:'A',R:'Ω'}
+},
+power:{
+fields:[['W','Trabajo (J)'],['t','Tiempo (s)'],['P','Potencia (W)']],
+targets:['P','W','t'],
+units:{P:'W',W:'J',t:'s'}
+}
+};
+
+function renderFields(){
+ const d=data[topic.value];
+ unknown.innerHTML=d.targets.map(k=>
+ `<option value="${k}">${k}</option>`).join('');
+ fields.innerHTML=d.fields.map(f=>
+ `<label>${f[1]}</label>
+ <input type="number" step="any" id="f_${f[0]}"
+ placeholder="${f[2]||'Introduce el valor'}">`
+ ).join('');
+ result.classList.remove('show');
+}
+
+function get(k){
+ return Number(document.getElementById('f_'+k)?.value);
+}
+
+function solve(){
+ const type=topic.value;
+ const target=unknown.value;
+ const v={};
+ data[type].fields.forEach(f=>v[f[0]]=get(f[0]));
+
+ const missing=data[type].fields.filter(f=>
+ f[0]!==target &&
+ document.getElementById('f_'+f[0]).value.trim()===''
+ );
+
+ if(missing.length){
+ alert('Completa todos los datos conocidos.');
+ return;
+ }
+
+ let n,formula,sub;
+ function set(value,f,s){ n=value;formula=f;sub=s; }
+
+ if(type==='kinematics'){
+ if(target==='v')set(v.v0+v.a*v.t,'v = v₀ + a × t',`${v.v0} + ${v.a} × ${v.t}`);
+ if(target==='d')set(v.v0*v.t+.5*v.a*v.t**2,'d = v₀t + ½at²',`${v.v0} × ${v.t} + ½ × ${v.a} × ${v.t}²`);
+ if(target==='a')set((v.v-v.v0)/v.t,'a = (v-v₀)/t',`(${v.v}-${v.v0})/${v.t}`);
+ if(target==='t')set((v.v-v.v0)/v.a,'t = (v-v₀)/a',`(${v.v}-${v.v0})/${v.a}`);
+ }
+ if(type==='force'){
+ if(target==='F')set(v.m*v.a,'F = m × a',`${v.m} × ${v.a}`);
+ if(target==='m')set(v.F/v.a,'m = F/a',`${v.F}/${v.a}`);
+ if(target==='a')set(v.F/v.m,'a = F/m',`${v.F}/${v.m}`);
+ }
+ if(type==='weight'){
+ if(target==='P')set(v.m*v.g,'P = m × g',`${v.m} × ${v.g}`);
+ if(target==='m')set(v.P/v.g,'m = P/g',`${v.P}/${v.g}`);
+ }
+ if(type==='kinetic'){
+ if(target==='E')set(.5*v.m*v.v**2,'Ec = ½mv²',`½ × ${v.m} × ${v.v}²`);
+ if(target==='m')set(2*v.E/v.v**2,'m = 2Ec/v²',`2 × ${v.E}/${v.v}²`);
+ if(target==='v')set(Math.sqrt(2*v.E/v.m),'v = √(2Ec/m)',`√(2 × ${v.E}/${v.m})`);
+ }
+ if(type==='potential'){
+ if(target==='E')set(v.m*v.g*v.h,'Ep = mgh',`${v.m} × ${v.g} × ${v.h}`);
+ if(target==='m')set(v.E/(v.g*v.h),'m = Ep/gh',`${v.E}/(${v.g} × ${v.h})`);
+ if(target==='h')set(v.E/(v.m*v.g),'h = Ep/mg',`${v.E}/(${v.m} × ${v.g})`);
+ }
+ if(type==='ohm'){
+ if(target==='V')set(v.I*v.R,'V = I × R',`${v.I} × ${v.R}`);
+ if(target==='I')set(v.V/v.R,'I = V/R',`${v.V}/${v.R}`);
+ if(target==='R')set(v.V/v.I,'R = V/I',`${v.V}/${v.I}`);
+ }
+ if(type==='power'){
+ if(target==='P')set(v.W/v.t,'P = W/t',`${v.W}/${v.t}`);
+ if(target==='W')set(v.P*v.t,'W = P × t',`${v.P} × ${v.t}`);
+ if(target==='t')set(v.W/v.P,'t = W/P',`${v.W}/${v.P}`);
+ }
+
+ if(!Number.isFinite(n)){
+ alert('No se puede calcular. Revisa los datos y evita dividir entre cero.');
+ return;
+ }
+ const unit=data[type].units[target];
+ answer.textContent=`${Number(n.toFixed(5))} ${unit}`;
+ steps.textContent=
+ `Fórmula: ${formula}\nSustitución: ${sub}\nResultado: ${Number(n.toFixed(5))} ${unit}`;
+ result.classList.add('show');
+}
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+
+const image=document.getElementById('image');
+image.addEventListener('change',()=>{
+ const file=image.files[0];
+ if(!file)return;
+ preview.src=URL.createObjectURL(file);
+ preview.style.display='block';
+});
+
+async function readImage(){
+ const file=image.files[0];
+ if(!file){
+ alert('Primero selecciona una fotografía.');
+ return;
+ }
+ ocrStatus.textContent='Cargando reconocimiento de texto...';
+ try{
+ if(!window.Tesseract){
+ await new Promise((resolve,reject)=>{
+ const script=document.createElement('script');
+ script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+ script.onload=resolve;
+ script.onerror=reject;
+ document.head.appendChild(script);
+ });
+ }
+ const result=await Tesseract.recognize(file,'spa+eng',{
+ logger:m=>{
+ ocrStatus.textContent=m.status==='recognizing text'
+ ? `Reconociendo: ${Math.round(m.progress*100)}%`
+ : m.status;
+ }
+ });
+ recognized.value=result.data.text;
+ ocrStatus.textContent='Lectura terminada. Revisa los símbolos y números.';
+ }catch(e){
+ ocrStatus.textContent='No se pudo cargar el reconocimiento. Comprueba Internet e inténtalo de nuevo.';
+ }
+}
+
+renderFields();
+if(!navigator.onLine)status.textContent='● OFFLINE';
+window.addEventListener('online',()=>status.textContent='● ONLINE');
+window.addEventListener('offline',()=>status.textContent='● OFFLINE');
+</script>
+</body>
+</html>
