@@ -4,543 +4,611 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHYSICS AI</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+<title>PHYSICS AI 3.0</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
 <style>
-:root {
-  --bg:#080b12;
-  --panel:#111827;
-  --panel2:#172235;
-  --blue:#42a5ff;
-  --cyan:#65e5ef;
-  --text:#edf4ff;
-  --muted:#8b9bb2;
-  --border:#25344b;
-  --green:#48d6a0;
-  --red:#ff7272;
+:root{
+  --bg:#080d18;
+  --panel:#111a2b;
+  --panel2:#17243a;
+  --blue:#45b7ff;
+  --cyan:#62e6ee;
+  --text:#eaf3ff;
+  --muted:#91a4bd;
+  --border:#263750;
+  --green:#57dda2;
+  --red:#ff7777;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
-  background:radial-gradient(circle at top,#14233b 0,#080b12 48%);
+  background:radial-gradient(circle at top,#14243d,#080d18 55%);
   color:var(--text);
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
 }
-header {
-  padding:22px 18px;
+header{
+  padding:25px 18px 18px;
+  text-align:center;
   border-bottom:1px solid var(--border);
-  background:#090e18dd;
-  position:sticky;
-  top:0;
-  z-index:5;
-  backdrop-filter:blur(12px);
 }
-.header-inner {
-  max-width:1050px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.logo {
-  font-size:21px;
+.logo{
+  font-size:28px;
   font-weight:900;
-  letter-spacing:2px;
+  letter-spacing:3px;
+  color:var(--blue);
 }
-.logo span {color:var(--blue)}
-.status {
-  color:var(--green);
-  font-size:12px;
-}
-main {
-  max-width:1050px;
-  margin:auto;
-  padding:28px 16px 60px;
-}
-.hero {margin-bottom:25px}
-.hero h1 {font-size:30px;margin:0 0 8px}
-.hero p {color:var(--muted);line-height:1.5;margin:0}
-nav {
+header p{color:var(--muted);margin:8px 0 0;font-size:13px}
+nav{
   display:flex;
-  gap:9px;
+  gap:8px;
+  padding:12px;
   overflow-x:auto;
-  padding-bottom:12px;
-  margin-bottom:15px;
+  background:#0b1322;
+  border-bottom:1px solid var(--border);
 }
-nav button {
-  white-space:nowrap;
-  background:var(--panel);
+nav button{
+  flex:0 0 auto;
   border:1px solid var(--border);
-  color:var(--muted);
-  padding:12px 16px;
-  border-radius:10px;
+  background:var(--panel);
+  color:var(--text);
+  padding:11px 15px;
+  border-radius:9px;
   cursor:pointer;
 }
-nav button.active {
-  background:#16345b;
+nav button.active,nav button:hover{
+  background:#153451;
   border-color:var(--blue);
-  color:white;
+  color:var(--cyan);
 }
-.page {display:none}
-.page.active {display:block}
-.card {
-  background:linear-gradient(145deg,#121d2e,#0e1624);
+main{max-width:1050px;margin:auto;padding:20px 14px 50px}
+.page{display:none}
+.page.active{display:block}
+h2{color:var(--cyan);margin-top:5px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6}
+.card{
+  background:linear-gradient(145deg,var(--panel),#0e1727);
   border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:17px;
+  border-radius:15px;
+  padding:18px;
+  margin:15px 0;
+  box-shadow:0 8px 25px #0003;
 }
-.card h2 {margin:0 0 8px;font-size:20px}
-.description {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  margin-bottom:18px;
-}
-label {
+label{
   display:block;
+  color:#c4d5e9;
   font-size:13px;
-  color:#c5d4e9;
-  margin:13px 0 7px;
+  margin:13px 0 6px;
 }
-input,select,textarea {
+input,select,textarea{
   width:100%;
-  background:#09111e;
-  color:white;
+  background:#091322;
+  color:var(--text);
+  border:1px solid #314765;
+  padding:12px;
+  border-radius:9px;
+  outline:none;
+  font-size:15px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+}
+textarea{min-height:130px;resize:vertical}
+button.primary{
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  background:linear-gradient(90deg,#1689d5,#35c4df);
+  color:#041321;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+button.secondary{
   border:1px solid var(--border);
   border-radius:9px;
-  padding:12px;
-  font-size:15px;
-  outline:none;
+  padding:11px 15px;
+  background:var(--panel2);
+  color:var(--text);
+  cursor:pointer;
+  margin:8px 5px 0 0;
 }
-input:focus,select:focus,textarea:focus {
-  border-color:var(--blue);
-}
-textarea {
-  resize:vertical;
-  min-height:110px;
-  line-height:1.5;
-}
-.grid {
+button:active{transform:scale(.98)}
+.grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   gap:12px;
 }
-button.primary {
-  width:100%;
-  border:0;
+.result{
+  background:#071c27;
+  border:1px solid #1d5360;
   border-radius:10px;
-  padding:14px;
-  margin-top:17px;
-  background:linear-gradient(100deg,#1675d1,#27b9d5);
-  color:white;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-}
-button.secondary {
-  background:#1a2b42;
-  border:1px solid var(--border);
-  color:white;
-  border-radius:9px;
-  padding:11px 14px;
-  cursor:pointer;
-}
-.result {
-  display:none;
-  margin-top:18px;
-  background:#0a1e26;
-  border:1px solid #246b70;
-  border-radius:12px;
-  padding:17px;
-  line-height:1.6;
-}
-.result.show {display:block}
-.result strong {color:var(--cyan)}
-.result .big {
-  font-size:25px;
-  font-weight:bold;
-  color:var(--green);
-  margin:8px 0;
-}
-.formula {
-  background:#0a1422;
-  border-left:3px solid var(--blue);
-  border-radius:7px;
-  padding:12px;
-  color:#b9d9ff;
-  margin:12px 0;
+  padding:15px;
+  margin-top:15px;
+  line-height:1.7;
   overflow-wrap:anywhere;
 }
-.table-wrap {overflow-x:auto;margin-top:14px}
-table {
+.result strong{color:var(--green)}
+.error{color:var(--red)}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.formula{
+  padding:13px;
+  background:#0a1424;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:9px 0;
+  line-height:1.7;
+}
+canvas{
+  display:block;
   width:100%;
-  border-collapse:collapse;
-  font-size:13px;
+  height:300px;
+  background:#07111f;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-top:15px;
 }
-th,td {
-  padding:10px;
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th,td{padding:9px;border:1px solid var(--border);text-align:center}
+th{color:var(--cyan);background:#14243a}
+footer{
   text-align:center;
-  border-bottom:1px solid var(--border);
-}
-th {color:var(--cyan);background:#0a1422}
-td {color:#dce8f7}
-.note {font-size:12px;color:var(--muted);line-height:1.5}
-footer {
-  text-align:center;
-  color:#66768d;
+  color:#637b98;
+  padding:20px;
   font-size:12px;
-  padding:25px;
 }
-@media(max-width:600px) {
-  .grid {grid-template-columns:1fr}
-  .hero h1 {font-size:25px}
-  .card {padding:16px}
+@media(max-width:550px){
+  .logo{font-size:23px}
+  main{padding:15px 11px 35px}
+  .card{padding:14px}
+  canvas{height:250px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="header-inner">
-    <div class="logo">PHYSICS <span>AI</span></div>
-    <div class="status">● SISTEMA ACTIVO</div>
-  </div>
+  <div class="logo">PHYSICS AI <span style="color:white">3.0</span></div>
+  <p>Herramientas de física, matemáticas y resolución de ejercicios</p>
 </header>
 
+<nav>
+  <button class="active" onclick="showPage('calculator',this)">Calculadora</button>
+  <button onclick="showPage('trajectory',this)">Trayectoria</button>
+  <button onclick="showPage('euler',this)">Euler</button>
+  <button onclick="showPage('statement',this)">Enunciado</button>
+  <button onclick="showPage('images',this)">Imágenes</button>
+  <button onclick="showPage('formulas',this)">Fórmulas</button>
+</nav>
+
 <main>
-  <section class="hero">
-    <h1>Laboratorio de física</h1>
-    <p>Calcula, experimenta y comprende los problemas de física y matemáticas.</p>
-  </section>
 
-  <nav>
-    <button class="active" onclick="showPage('statement',this)">Enunciado</button>
-    <button onclick="showPage('freefall',this)">Caída libre</button>
-    <button onclick="showPage('euler',this)">Método de Euler</button>
-    <button onclick="showPage('formulas',this)">Fórmulas</button>
-  </nav>
+<!-- CALCULADORA -->
+<section id="calculator" class="page active">
+  <h2>Calculadora física</h2>
+  <p class="subtitle">Selecciona el tema, introduce los datos y calcula los resultados.</p>
 
-  <!-- ENUNCIADO -->
-  <section class="page active" id="statement">
-    <div class="card">
-      <h2>Enunciado del problema</h2>
-      <p class="description">
-        Escribe aquí el ejercicio completo. Puedes incluir datos,
-        preguntas, unidades y cualquier información importante.
-      </p>
-      <label>Enunciado</label>
-      <textarea id="problem" placeholder="Ejemplo: Se deja caer una pelota desde una altura de 80 metros. Calcula cuánto tarda en llegar al suelo y cuál será su velocidad final."></textarea>
-      <button class="primary" onclick="saveProblem()">Guardar enunciado</button>
-      <div id="statementResult" class="result"></div>
-    </div>
+  <div class="card">
+    <label>Selecciona el método</label>
+    <select id="method" onchange="renderCalculator()">
+      <option value="mru">Movimiento rectilíneo uniforme (MRU)</option>
+      <option value="mrua">Movimiento rectilíneo uniformemente acelerado (MRUA)</option>
+      <option value="freefall">Caída libre</option>
+      <option value="force">Segunda ley de Newton</option>
+      <option value="weight">Peso</option>
+      <option value="kinetic">Energía cinética</option>
+      <option value="potential">Energía potencial</option>
+      <option value="ohm">Ley de Ohm</option>
+      <option value="power">Potencia eléctrica</option>
+    </select>
 
-    <div class="card">
-      <h2>¿Qué quieres resolver?</h2>
-      <p class="description">Selecciona una herramienta para trabajar con tu ejercicio.</p>
-      <button class="secondary" onclick="showPage('freefall',document.querySelectorAll('nav button')[1])">Resolver caída libre</button>
-      <button class="secondary" onclick="showPage('euler',document.querySelectorAll('nav button')[2])">Usar método de Euler</button>
-    </div>
-  </section>
+    <div id="calculatorFields"></div>
+    <button class="primary" onclick="calculate()">Calcular resultado</button>
+    <div id="calculatorResult" class="result" style="display:none"></div>
+  </div>
+</section>
 
-  <!-- CAIDA LIBRE -->
-  <section class="page" id="freefall">
-    <div class="card">
-      <h2>Caída libre</h2>
-      <p class="description">
-        Calcula la posición y velocidad de un objeto sometido a la gravedad.
-        Se utiliza el sentido positivo hacia arriba.
-      </p>
+<!-- TRAYECTORIA -->
+<section id="trajectory" class="page">
+  <h2>Análisis de trayectoria</h2>
+  <p class="subtitle">
+    Calcula la distancia, el desplazamiento y las posiciones de un objeto
+    según el tipo de movimiento.
+  </p>
 
-      <div class="formula">
-        y = y₀ + v₀t - ½gt²<br>
-        v = v₀ - gt
+  <div class="card">
+    <label>Tipo de trayectoria</label>
+    <select id="trajectoryType" onchange="renderTrajectory()">
+      <option value="rectilinear">Rectilínea</option>
+      <option value="parabolic">Parabólica (tiro oblicuo)</option>
+      <option value="circular">Circular</option>
+      <option value="coordinates">Desplazamiento en 2D</option>
+    </select>
+
+    <div id="trajectoryFields"></div>
+    <button class="primary" onclick="calculateTrajectory()">Analizar trayectoria</button>
+    <div id="trajectoryResult" class="result" style="display:none"></div>
+    <canvas id="trajectoryCanvas" width="900" height="350"></canvas>
+    <p class="muted">
+      Las gráficas son representaciones ilustrativas. Se calculan con las
+      ecuaciones del movimiento y los datos introducidos.
+    </p>
+  </div>
+</section>
+
+<!-- EULER -->
+<section id="euler" class="page">
+  <h2>Método de Euler</h2>
+  <p class="subtitle">
+    Aproximación numérica de una ecuación diferencial de primer orden:
+    dy/dx = f(x,y).
+  </p>
+
+  <div class="card">
+    <label>Función f(x,y)</label>
+    <input id="eulerFunction" value="x + y" placeholder="Ejemplo: x + y">
+    <div class="grid">
+      <div>
+        <label>Valor inicial de x</label>
+        <input id="eulerX" type="number" value="0" step="any">
       </div>
-
-      <div class="grid">
-        <div>
-          <label>Altura inicial y₀ (m)</label>
-          <input type="number" id="ff_y0" value="80" step="any">
-        </div>
-        <div>
-          <label>Velocidad inicial v₀ (m/s)</label>
-          <input type="number" id="ff_v0" value="0" step="any">
-        </div>
-        <div>
-          <label>Tiempo t (s)</label>
-          <input type="number" id="ff_t" value="2" min="0" step="any">
-        </div>
-        <div>
-          <label>Gravedad g (m/s²)</label>
-          <input type="number" id="ff_g" value="9.81" min="0" step="any">
-        </div>
+      <div>
+        <label>Valor inicial de y</label>
+        <input id="eulerY" type="number" value="1" step="any">
       </div>
-
-      <button class="primary" onclick="solveFreeFall()">Calcular movimiento</button>
-      <div class="result" id="ff_result"></div>
-    </div>
-
-    <div class="card">
-      <h2>Interpretación</h2>
-      <p class="description">
-        Si la velocidad inicial es cero, el objeto comienza desde el reposo.
-        Una velocidad inicial negativa significa que comienza moviéndose hacia abajo.
-      </p>
-      <p class="note">
-        Importante: este modelo supone que no existe resistencia del aire
-        y que la gravedad permanece constante.
-      </p>
-    </div>
-  </section>
-
-  <!-- EULER -->
-  <section class="page" id="euler">
-    <div class="card">
-      <h2>Método numérico de Euler</h2>
-      <p class="description">
-        Aproxima la solución de una ecuación diferencial de primer orden
-        usando el valor inicial y un tamaño de paso.
-      </p>
-
-      <div class="formula">
-        dy/dx = f(x,y)<br>
-        y siguiente = y actual + h · f(x,y)
+      <div>
+        <label>Tamaño del paso (h)</label>
+        <input id="eulerH" type="number" value="0.1" step="any">
       </div>
-
-      <label>Función diferencial f(x,y)</label>
-      <input id="eu_function" value="x + y" placeholder="Ejemplo: x + y">
-      <p class="note">
-        Puedes utilizar x, y, números, +, -, *, /, ^ y funciones matemáticas
-        como sin(x), cos(x), exp(x) y sqrt(x).
-      </p>
-
-      <div class="grid">
-        <div>
-          <label>Valor inicial de x</label>
-          <input type="number" id="eu_x0" value="0" step="any">
-        </div>
-        <div>
-          <label>Valor inicial de y</label>
-          <input type="number" id="eu_y0" value="1" step="any">
-        </div>
-        <div>
-          <label>Tamaño del paso h</label>
-          <input type="number" id="eu_h" value="0.1" min="0.000001" step="any">
-        </div>
-        <div>
-          <label>Valor final de x</label>
-          <input type="number" id="eu_end" value="1" step="any">
-        </div>
-      </div>
-
-      <button class="primary" onclick="solveEuler()">Ejecutar método de Euler</button>
-      <div class="result" id="eu_result"></div>
-    </div>
-
-    <div class="card">
-      <h2>¿Cómo funciona?</h2>
-      <p class="description">
-        Euler utiliza la pendiente de la función en el punto actual para
-        estimar el siguiente valor. Cuanto menor sea el paso, generalmente
-        más precisa será la aproximación, aunque se necesitarán más cálculos.
-      </p>
-    </div>
-  </section>
-
-  <!-- FORMULAS -->
-  <section class="page" id="formulas">
-    <div class="card">
-      <h2>Biblioteca de fórmulas</h2>
-      <p class="description">Fórmulas fundamentales para tus ejercicios.</p>
-
-      <div class="formula">
-        <strong>Movimiento rectilíneo uniforme</strong><br>
-        x = x₀ + vt
-      </div>
-      <div class="formula">
-        <strong>Movimiento uniformemente acelerado</strong><br>
-        v = v₀ + at<br>
-        x = x₀ + v₀t + ½at²
-      </div>
-      <div class="formula">
-        <strong>Caída libre</strong><br>
-        y = y₀ + v₀t - ½gt²<br>
-        v = v₀ - gt
-      </div>
-      <div class="formula">
-        <strong>Segunda ley de Newton</strong><br>
-        F = ma
-      </div>
-      <div class="formula">
-        <strong>Energía cinética</strong><br>
-        Ec = ½mv²
-      </div>
-      <div class="formula">
-        <strong>Energía potencial gravitatoria</strong><br>
-        Ep = mgh
-      </div>
-      <div class="formula">
-        <strong>Ley de Ohm</strong><br>
-        V = IR
-      </div>
-      <div class="formula">
-        <strong>Método de Euler</strong><br>
-        yₙ₊₁ = yₙ + h · f(xₙ,yₙ)
+      <div>
+        <label>Valor final de x</label>
+        <input id="eulerEnd" type="number" value="1" step="any">
       </div>
     </div>
-  </section>
+    <button class="primary" onclick="calculateEuler()">Resolver con Euler</button>
+    <div id="eulerResult" class="result" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ENUNCIADO -->
+<section id="statement" class="page">
+  <h2>Analizador de enunciados</h2>
+  <p class="subtitle">Escribe o pega el ejercicio que necesitas resolver.</p>
+  <div class="card">
+    <label>Enunciado del problema</label>
+    <textarea id="problemStatement" placeholder="Escribe aquí el enunciado completo..."></textarea>
+    <button class="primary" onclick="saveStatement()">Guardar enunciado</button>
+    <div id="statementResult" class="result" style="display:none"></div>
+    <p class="muted">
+      El texto se guarda dentro de esta sesión. Esta herramienta todavía no
+      interpreta automáticamente cualquier enunciado ni sustituye los datos
+      en la calculadora.
+    </p>
+  </div>
+</section>
+
+<!-- IMÁGENES -->
+<section id="images" class="page">
+  <h2>Reconocimiento de ejercicios</h2>
+  <p class="subtitle">Selecciona una fotografía para intentar extraer el texto del ejercicio.</p>
+  <div class="card">
+    <label>Seleccionar imagen</label>
+    <input type="file" id="imageInput" accept="image/*">
+    <button class="primary" onclick="readImage()">Reconocer texto</button>
+    <div id="ocrStatus" class="result" style="display:none"></div>
+    <label>Texto reconocido</label>
+    <textarea id="ocrText" placeholder="El texto extraído aparecerá aquí..."></textarea>
+    <button class="secondary" onclick="copyOCR()">Copiar texto</button>
+    <button class="secondary" onclick="sendOCR()">Enviar al enunciado</button>
+    <p class="muted">
+      El reconocimiento requiere conexión a internet. Puede cometer errores
+      con fotografías borrosas, fórmulas o símbolos matemáticos.
+    </p>
+  </div>
+</section>
+
+<!-- FORMULAS -->
+<section id="formulas" class="page">
+  <h2>Biblioteca de fórmulas</h2>
+  <p class="subtitle">Referencia rápida de las ecuaciones incluidas en PHYSICS AI.</p>
+  <div id="formulaList"></div>
+</section>
+
 </main>
 
-<footer>
-  PHYSICS AI · Herramienta educativa
-</footer>
+<footer>PHYSICS AI 3.0 · Herramienta educativa</footer>
 
 <script>
-function showPage(id,button) {
+function showPage(id,button){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
+  button.classList.add('active');
 }
 
-function saveProblem() {
-  const text=document.getElementById('problem').value.trim();
-  const box=document.getElementById('statementResult');
-  box.classList.add('show');
-  if(!text) {
-    box.innerHTML='<strong>Escribe primero el enunciado.</strong>';
-    return;
-  }
-  box.innerHTML='<strong>Enunciado guardado.</strong><br>'+escapeHTML(text).replace(/\n/g,'<br>');
+function numberValue(id){
+  const value=Number(document.getElementById(id).value);
+  if(!Number.isFinite(value)) throw new Error("Introduce valores numéricos válidos.");
+  return value;
 }
-
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, c=>({
+function fmt(n){
+  if(!Number.isFinite(n)) return "No definido";
+  return Number(n.toFixed(6)).toString();
+}
+function showResult(id,html){
+  const el=document.getElementById(id);
+  el.style.display="block";
+  el.innerHTML=html;
+}
+function errorResult(id,error){
+  showResult(id,'<span class="error">Error: '+escapeHTML(error.message||String(error))+'</span>');
+}
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
+  }[c]));
 }
 
-function num(id) {
-  const value=document.getElementById(id).value.trim();
-  if(value==='') throw new Error('Completa todos los campos.');
-  const n=Number(value);
-  if(!Number.isFinite(n)) throw new Error('Introduce valores numéricos válidos.');
-  return n;
-}
-
-function showError(id,error) {
-  const box=document.getElementById(id);
-  box.classList.add('show');
-  box.innerHTML='<strong>Error:</strong> '+escapeHTML(error.message);
-}
-
-function solveFreeFall() {
-  const box=document.getElementById('ff_result');
-  box.classList.add('show');
-  try {
-    const y0=num('ff_y0');
-    const v0=num('ff_v0');
-    const t=num('ff_t');
-    const g=num('ff_g');
-
-    if(t<0 || g<0) throw new Error('El tiempo y la gravedad no pueden ser negativos.');
-
-    const y=y0+v0*t-0.5*g*t*t;
-    const v=v0-g*t;
-
-    box.innerHTML=`
-      <strong>Resultados del movimiento</strong>
-      <div class="big">${y.toFixed(4)} m</div>
-      Posición final respecto al origen: <strong>${y.toFixed(4)} m</strong><br>
-      Velocidad final: <strong>${v.toFixed(4)} m/s</strong><br>
-      Aceleración: <strong>${(-g).toFixed(4)} m/s²</strong><br>
-      Tiempo transcurrido: <strong>${t} s</strong>
-      <div class="formula">
-        y = ${y0} + (${v0})(${t}) - ½(${g})(${t})²<br>
-        v = ${v0} - (${g})(${t})
-      </div>
-      ${y<0?'<span class="note">La posición calculada está por debajo del origen elegido.</span>':''}
-    `;
-  } catch(error) {
-    showError('ff_result',error);
-  }
-}
-
-function solveEuler() {
-  const box=document.getElementById('eu_result');
-  box.classList.add('show');
-
-  try {
-    if(typeof math==='undefined') throw new Error('No se pudo cargar la biblioteca matemática. Comprueba tu conexión.');
-
-    const expression=document.getElementById('eu_function').value.trim();
-    if(!expression) throw new Error('Escribe una función diferencial.');
-
-    const compiled=math.compile(expression);
-    let x=num('eu_x0');
-    let y=num('eu_y0');
-    const h=num('eu_h');
-    const end=num('eu_end');
-
-    if(h<=0) throw new Error('El tamaño del paso debe ser mayor que cero.');
-    if(end<x) throw new Error('El valor final de x debe ser mayor o igual al inicial.');
-
-    const total=(end-x)/h;
-    if(total>1000) throw new Error('Demasiados pasos. Aumenta el tamaño del paso.');
-
-    let rows=[];
-    rows.push({n:0,x,y,f:compiled.evaluate({x,y})});
-
-    const steps=Math.ceil(total-1e-10);
-
-    for(let i=0;i<steps;i++) {
-      const currentH=Math.min(h,end-x);
-      if(currentH<=1e-12) break;
-
-      const slope=compiled.evaluate({x,y});
-      if(!Number.isFinite(slope)) throw new Error('La función produjo un resultado no válido.');
-
-      y=y+currentH*slope;
-      x=x+currentH;
-
-      if(!Number.isFinite(y)) throw new Error('El resultado dejó de ser un número válido.');
-
-      const nextSlope=compiled.evaluate({x,y});
-      rows.push({n:i+1,x,y,f:nextSlope});
+/* CALCULADORA */
+const calculatorDefinitions={
+  mru:{
+    title:"Movimiento rectilíneo uniforme",
+    fields:[
+      ["x0","Posición inicial (m)",0],
+      ["v","Velocidad constante (m/s)",5],
+      ["t","Tiempo (s)",4]
+    ],
+    solve:v=>{
+      const x=v.x0+v.v*v.t;
+      return `<strong>Posición final:</strong> ${fmt(x)} m
+      <br><strong>Desplazamiento:</strong> ${fmt(v.v*v.t)} m
+      <br><strong>Velocidad:</strong> ${fmt(v.v)} m/s
+      <br><strong>Ecuación:</strong> x = x₀ + vt
+      <br><strong>Sustitución:</strong> x = ${fmt(v.x0)} + (${fmt(v.v)} × ${fmt(v.t)})`;
     }
-
-    let table=`
-      <div class="table-wrap">
-      <table>
-      <thead><tr><th>Paso</th><th>x</th><th>y aproximado</th><th>f(x,y)</th></tr></thead>
-      <tbody>`;
-
-    rows.forEach(r=>{
-      table+=`<tr>
-        <td>${r.n}</td>
-        <td>${r.x.toFixed(5)}</td>
-        <td>${r.y.toFixed(7)}</td>
-        <td>${r.f.toFixed(7)}</td>
-      </tr>`;
-    });
-
-    table+='</tbody></table></div>';
-
-    box.innerHTML=`
-      <strong>Solución aproximada</strong>
-      <div class="big">y = ${y.toFixed(7)}</div>
-      Valor final de x: ${x.toFixed(7)}<br>
-      Función utilizada: <strong>f(x,y) = ${escapeHTML(expression)}</strong><br>
-      Número de pasos: <strong>${rows.length-1}</strong>
-      ${table}
-      <p class="note">Los resultados son aproximaciones numéricas del método de Euler.</p>
-    `;
-  } catch(error) {
-    showError('eu_result',error);
+  },
+  mrua:{
+    title:"Movimiento rectilíneo uniformemente acelerado",
+    fields:[
+      ["x0","Posición inicial (m)",0],
+      ["v0","Velocidad inicial (m/s)",2],
+      ["a","Aceleración (m/s²)",3],
+      ["t","Tiempo (s)",4]
+    ],
+    solve:v=>{
+      const x=v.x0+v.v0*v.t+0.5*v.a*v.t*v.t;
+      const vel=v.v0+v.a*v.t;
+      return `<strong>Posición final:</strong> ${fmt(x)} m
+      <br><strong>Desplazamiento:</strong> ${fmt(x-v.x0)} m
+      <br><strong>Velocidad final:</strong> ${fmt(vel)} m/s
+      <br><strong>Ecuación:</strong> x = x₀ + v₀t + ½at²
+      <br><strong>Sustitución:</strong> x = ${fmt(v.x0)} + ${fmt(v.v0)}(${fmt(v.t)}) + ½(${fmt(v.a)})(${fmt(v.t)}²)`;
+    }
+  },
+  freefall:{
+    title:"Caída libre",
+    fields:[
+      ["y0","Altura inicial (m)",20],
+      ["v0","Velocidad inicial (m/s)",0],
+      ["t","Tiempo (s)",2],
+      ["g","Gravedad (m/s²)",9.8]
+    ],
+    solve:v=>{
+      if(v.g<=0||v.t<0) throw new Error("La gravedad debe ser positiva y el tiempo no negativo.");
+      const y=v.y0+v.v0*v.t-0.5*v.g*v.t*v.t;
+      const vel=v.v0-v.g*v.t;
+      return `<strong>Altura final:</strong> ${fmt(y)} m
+      <br><strong>Velocidad final:</strong> ${fmt(vel)} m/s
+      <br><strong>Desplazamiento vertical:</strong> ${fmt(y-v.y0)} m
+      <br><strong>Ecuación:</strong> y = y₀ + v₀t − ½gt²
+      <br><strong>Sustitución:</strong> y = ${fmt(v.y0)} + ${fmt(v.v0)}(${fmt(v.t)}) − ½(${fmt(v.g)})(${fmt(v.t)}²)`;
+    }
+  },
+  force:{
+    title:"Segunda ley de Newton",
+    fields:[
+      ["m","Masa (kg)",10],
+      ["a","Aceleración (m/s²)",2]
+    ],
+    solve:v=>`<strong>Fuerza:</strong> ${fmt(v.m*v.a)} N
+      <br><strong>Ecuación:</strong> F = ma
+      <br><strong>Sustitución:</strong> F = ${fmt(v.m)} × ${fmt(v.a)}`
+  },
+  weight:{
+    title:"Peso",
+    fields:[
+      ["m","Masa (kg)",10],
+      ["g","Gravedad (m/s²)",9.8]
+    ],
+    solve:v=>{
+      if(v.g<0) throw new Error("La gravedad no puede ser negativa.");
+      return `<strong>Peso:</strong> ${fmt(v.m*v.g)} N
+      <br><strong>Ecuación:</strong> P = mg
+      <br><strong>Sustitución:</strong> P = ${fmt(v.m)} × ${fmt(v.g)}`;
+    }
+  },
+  kinetic:{
+    title:"Energía cinética",
+    fields:[
+      ["m","Masa (kg)",2],
+      ["v","Velocidad (m/s)",5]
+    ],
+    solve:v=>`<strong>Energía cinética:</strong> ${fmt(0.5*v.m*v.v*v.v)} J
+      <br><strong>Ecuación:</strong> Ec = ½mv²
+      <br><strong>Sustitución:</strong> Ec = ½(${fmt(v.m)})(${fmt(v.v)}²)`
+  },
+  potential:{
+    title:"Energía potencial gravitatoria",
+    fields:[
+      ["m","Masa (kg)",2],
+      ["g","Gravedad (m/s²)",9.8],
+      ["h","Altura (m)",5]
+    ],
+    solve:v=>`<strong>Energía potencial:</strong> ${fmt(v.m*v.g*v.h)} J
+      <br><strong>Ecuación:</strong> Ep = mgh
+      <br><strong>Sustitución:</strong> Ep = ${fmt(v.m)} × ${fmt(v.g)} × ${fmt(v.h)}`
+  },
+  ohm:{
+    title:"Ley de Ohm",
+    fields:[
+      ["I","Corriente (A)",2],
+      ["R","Resistencia (Ω)",5]
+    ],
+    solve:v=>`<strong>Voltaje:</strong> ${fmt(v.I*v.R)} V
+      <br><strong>Ecuación:</strong> V = IR
+      <br><strong>Sustitución:</strong> V = ${fmt(v.I)} × ${fmt(v.R)}`
+  },
+  power:{
+    title:"Potencia eléctrica",
+    fields:[
+      ["V","Voltaje (V)",12],
+      ["I","Corriente (A)",2]
+    ],
+    solve:v=>`<strong>Potencia:</strong> ${fmt(v.V*v.I)} W
+      <br><strong>Ecuación:</strong> P = VI
+      <br><strong>Sustitución:</strong> P = ${fmt(v.V)} × ${fmt(v.I)}`
   }
+};
+
+function renderCalculator(){
+  const key=document.getElementById('method').value;
+  const def=calculatorDefinitions[key];
+  let html=`<p class="muted">${def.title}</p><div class="grid">`;
+  def.fields.forEach(f=>{
+    html+=`<div><label>${f[1]}</label>
+    <input type="number" step="any" id="calc_${f[0]}" value="${f[2]}"></div>`;
+  });
+  html+='</div>';
+  document.getElementById('calculatorFields').innerHTML=html;
+  document.getElementById('calculatorResult').style.display='none';
 }
-</script>
-</body>
-</html>
+function calculate(){
+  try{
+    const key=document.getElementById('method').value;
+    const def=calculatorDefinitions[key];
+    const values={};
+    def.fields.forEach(f=>values[f[0]]=numberValue('calc_'+f[0]));
+    const result=def.solve(values);
+    showResult('calculatorResult',result);
+  }catch(e){errorResult('calculatorResult',e);}
+}
+
+/* TRAYECTORIA */
+function renderTrajectory(){
+  const type=document.getElementById('trajectoryType').value;
+  let fields='';
+  if(type==='rectilinear'){
+    fields=`
+      <div class="grid">
+        <div><label>Posición inicial x₀ (m)</label><input id="tr_x0" type="number" value="0" step="any"></div>
+        <div><label>Posición final x₁ (m)</label><input id="tr_x1" type="number" value="10" step="any"></div>
+      </div>`;
+  }else if(type==='parabolic'){
+    fields=`
+      <div class="grid">
+        <div><label>Velocidad inicial (m/s)</label><input id="tr_v" type="number" value="20" step="any"></div>
+        <div><label>Ángulo (grados)</label><input id="tr_angle" type="number" value="45" step="any"></div>
+        <div><label>Altura inicial (m)</label><input id="tr_y0" type="number" value="0" step="any"></div>
+        <div><label>Gravedad (m/s²)</label><input id="tr_g" type="number" value="9.8" step="any"></div>
+      </div>`;
+  }else if(type==='circular'){
+    fields=`
+      <div class="grid">
+        <div><label>Radio (m)</label><input id="tr_r" type="number" value="5" step="any"></div>
+        <div><label>Ángulo recorrido (grados)</label><input id="tr_theta" type="number" value="90" step="any"></div>
+      </div>`;
+  }else{
+    fields=`
+      <div class="grid">
+        <div><label>Posición inicial X (m)</label><input id="tr_x0" type="number" value="0" step="any"></div>
+        <div><label>Posición inicial Y (m)</label><input id="tr_y0" type="number" value="0" step="any"></div>
+        <div><label>Posición final X (m)</label><input id="tr_x1" type="number" value="3" step="any"></div>
+        <div><label>Posición final Y (m)</label><input id="tr_y1" type="number" value="4" step="any"></div>
+      </div>`;
+  }
+  document.getElementById('trajectoryFields').innerHTML=fields;
+  document.getElementById('trajectoryResult').style.display='none';
+  clearGraph();
+}
+function clearGraph(){
+  const c=document.getElementById('trajectoryCanvas');
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.strokeStyle='#263750';
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(40,310);ctx.lineTo(870,310);
+  ctx.moveTo(40,20);ctx.lineTo(40,310);
+  ctx.stroke();
+}
+function drawPath(points){
+  const c=document.getElementById('trajectoryCanvas');
+  const ctx=c.getContext('2d');
+  clearGraph();
+  if(!points.length)return;
+  let minX=Math.min(...points.map(p=>p.x));
+  let maxX=Math.max(...points.map(p=>p.x));
+  let minY=Math.min(...points.map(p=>p.y));
+  let maxY=Math.max(...points.map(p=>p.y));
+  if(maxX===minX){maxX=minX+1;minX-=1}
+  if(maxY===minY){maxY=minY+1;minY-=1}
+  const pad=55;
+  const px=x=>pad+(x-minX)/(maxX-minX)*(c.width-pad*2);
+  const py=y=>c.height-pad-(y-minY)/(maxY-minY)*(c.height-pad*2);
+  ctx.strokeStyle='#45b7ff';
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+    if(i===0)ctx.moveTo(px(p.x),py(p.y));
+    else ctx.lineTo(px(p.x),py(p.y));
+  });
+  ctx.stroke();
+  ctx.fillStyle='#62e6ee';
+  points.forEach((p,i)=>{
+    if(i===0||i===points.length-1){
+      ctx.beginPath();ctx.arc(px(p.x),py(p.y),5,0,Math.PI*2);ctx.fill();
+    }
+  });
+  ctx.fillStyle='#91a4bd';
+  ctx.font='13px Arial';
+  ctx.fillText('X',c.width-35,c.height-25);
+  ctx.fillText('Y',18,25);
+}
+function calculateTrajectory(){
+  try{
+    const type=document.getElementById('trajectoryType').value;
+    let result='',points=[];
+    if(type==='rectilinear'){
+      const x0=numberValue('tr_x0'),x1=numberValue('tr_x1');
+      const distance=Math.abs(x1-x0);
+      const displacement=x1-x0;
+      result=`<strong>Distancia recorrida:</strong> ${fmt(distance)} m
+      <br><strong>Desplazamiento:</strong> ${fmt(displacement)} m
+      <br><strong>Trayectoria:</strong> rectilínea
+      <br><strong>Explicación:</strong> el movimiento ocurre sobre una línea recta.`;
+      points=[{x:x0,y:0},{x:x1,y:0}];
+    }
+    else if(type==='coordinates'){
+      const x0=numberValue('tr_x0'),y0=numberValue('tr_y0');
+      const x1=numberValue('tr_x1'),y1=numberValue('tr_y1');
+      const dx=x1-x0,dy=y1-y0;
+      const d=Math.hypot(dx,dy);
+      result=`<strong>Desplazamiento horizontal:</strong> ${fmt(dx)} m
+      <br><strong>Desplazamiento vertical:</strong> ${fmt(dy)} m
+      <br><strong>Módulo del desplazamiento:</strong> ${fmt(d)} m
+      <br><strong>Distancia mínima entre los puntos:</strong> ${fmt(d)} m
+      <br><strong>Ecuación:</strong> Δr = √(Δx² + Δy²)`;
+      points=[{x:x0,y:y0},{x:x1,y:y1}];
+    }
+    else if(type==='circular'){
+      const r=numberValue('tr_r');
+      const deg=numberValue('tr_theta');
+      if(r<0)throw new Error("El radio no puede ser negativo.");
+      const theta=deg*Math.PI/180;
+      const distance=Math.abs(r*theta);
+      const displacement=2*r*Math.abs(Math.sin(theta/2));
+      const n=100;
+  
