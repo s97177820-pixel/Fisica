@@ -6,24 +6,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PHYSICS LAB AI</title>
 <style>
-:root{--bg:#080e1b;--panel:#101b2d;--line:#263750;--cyan:#48d9ed;--txt:#edf5ff;--muted:#91a4bd}
+:root{
+--bg:#080e1b;--panel:#101b2d;--line:#263750;
+--cyan:#48d9ed;--txt:#edf5ff;--muted:#91a4bd;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
 .app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
 aside{background:#0b1424;border-right:1px solid var(--line);padding:20px 13px}
-.brand{font-weight:bold;letter-spacing:1px;padding:10px;color:var(--cyan)}
+.brand{font-weight:bold;color:var(--cyan);padding:12px 8px 25px;letter-spacing:1px}
 .nav{display:block;width:100%;padding:12px;border:0;border-radius:9px;background:none;color:#a9bad0;text-align:left;cursor:pointer;margin:3px 0}
 .nav:hover,.nav.active{background:#172b43;color:white}
+.nav.active{box-shadow:inset 3px 0 var(--cyan)}
 main{padding:25px;min-width:0}
 h1{font-size:27px;margin:8px 0}
-h2{font-size:20px}
+h2{font-size:20px;margin:0 0 10px}
 h3{font-size:14px}
 p{color:var(--muted);font-size:13px;line-height:1.6}
 .eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px}
 .muted{color:var(--muted);font-size:11px}
 .page{display:none}
-.page.active{display:block;animation:show .2s ease}
-@keyframes show{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page.active{display:block;animation:appear .2s ease}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .hero{background:linear-gradient(120deg,#142d49,#102033);border:1px solid #28506b;border-radius:16px;padding:24px;margin-bottom:15px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -31,10 +36,14 @@ p{color:var(--muted);font-size:13px;line-height:1.6}
 .tile{cursor:pointer}
 .tile:hover{border-color:var(--cyan)}
 label{display:block;font-size:12px;color:#b7c8dc;margin:12px 0 6px}
-input,select,textarea{width:100%;background:#091423;border:1px solid #30435d;border-radius:9px;color:white;padding:11px;outline:none}
-textarea{min-height:80px}
-button.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(100deg,#38c8dc,#438cf4);color:#061321;font-weight:bold;cursor:pointer;margin-top:13px}
-button.secondary{background:#1a2d46;color:white;border:1px solid #344c69}
+input,select,textarea{
+width:100%;background:#091423;border:1px solid #30435d;
+border-radius:9px;color:white;padding:11px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:85px;resize:vertical}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(100deg,#38c8dc,#438cf4);color:#061321;font-weight:bold;cursor:pointer;margin-top:13px}
+.secondary{background:#1a2d46;color:white;border:1px solid #344c69}
 .result{display:none;margin-top:15px;padding:15px;border-radius:10px;background:#0b2029;border:1px solid #24515a}
 .result.show{display:block}
 .result strong{display:block;color:#6de4dc;font-size:19px;margin-top:7px}
@@ -50,8 +59,8 @@ th{color:var(--cyan)}
 .app{grid-template-columns:1fr}
 aside{padding:10px;border-right:0;border-bottom:1px solid var(--line)}
 .brand{padding:5px}
-aside nav{display:flex;overflow-x:auto}
-.nav{white-space:nowrap;width:auto;flex:0 0 auto}
+aside nav{display:flex;overflow-x:auto;gap:3px}
+.nav{white-space:nowrap;width:auto;flex:0 0 auto;padding:10px}
 main{padding:15px 12px}
 .grid,.three{grid-template-columns:1fr}
 }
@@ -89,7 +98,7 @@ main{padding:15px 12px}
 <div class="card"><h2>∫</h2><b>Método de Euler</b><p>Calcula aproximaciones numéricas.</p></div>
 </div>
 <div class="grid">
-<div class="card tile" data-go="solver"><h3>Resolver ejercicios</h3><p>MRUV, caída libre, fuerza y electricidad.</p></div>
+<div class="card tile" data-go="solver"><h3>Resolver ejercicios</h3><p>MRU, MRUV, caída libre, fuerza y más.</p></div>
 <div class="card tile" data-go="formulas"><h3>Biblioteca de fórmulas</h3><p>Consulta las ecuaciones.</p></div>
 <div class="card tile" data-go="trajectory"><h3>Simulador de trayectoria</h3><p>Visualiza el movimiento.</p></div>
 <div class="card tile" data-go="euler"><h3>Método de Euler</h3><p>Resuelve ecuaciones diferenciales.</p></div>
@@ -101,10 +110,11 @@ main{padding:15px 12px}
 <div class="card">
 <div class="eyebrow">CALCULADORA FÍSICA</div>
 <h2>Resolver ejercicios</h2>
-<p>Selecciona el tema y la ecuación que necesitas utilizar.</p>
+<p>Selecciona el tipo de movimiento e introduce los datos solicitados.</p>
 
 <label>Tipo de problema</label>
 <select id="topic">
+<option value="mru">Movimiento rectilíneo uniforme (MRU)</option>
 <option value="mruv">Movimiento rectilíneo uniformemente variado (MRUV)</option>
 <option value="freefall">Caída libre</option>
 <option value="force">Segunda ley de Newton</option>
@@ -113,27 +123,42 @@ main{padding:15px 12px}
 <option value="energy">Energía cinética</option>
 </select>
 
-<div id="mruv-controls">
-<label>Ecuación del cuaderno</label>
-<select id="mruv-formula">
-<option value="displacement">Distancia: d = v₀t + ½at²</option>
-<option value="acceleration">Aceleración: a = (vf - v₀) / t</option>
-<option value="finalvelocity">Velocidad final: vf = at + v₀</option>
-<option value="initialvelocity">Velocidad inicial: v₀ = vf - at</option>
-<option value="acceleration2">Aceleración: a = 2(d - v₀t) / t²</option>
-<option value="accelerationRest">Aceleración desde reposo: a = 2d / t²</option>
-</select>
-<div class="formula" id="selected-equation">d = v₀t + ½at²</div>
+<!-- FORMULARIO MRU -->
+<div id="mru-fields">
+<span class="tag">MRU</span>
+<h3>Datos del movimiento uniforme</h3>
+<div class="grid">
+<div><label>Distancia / desplazamiento (m)</label><input id="mru-d" type="number" step="any" placeholder="Distancia"></div>
+<div><label>Tiempo (s)</label><input id="mru-t" type="number" step="any" placeholder="Tiempo"></div>
+</div>
 </div>
 
-<label>Enunciado del ejercicio</label>
+<!-- FORMULARIO MRUV -->
+<div id="mruv-fields" style="display:none">
+<span class="tag">MRUV</span>
+<h3>Datos del movimiento variado</h3>
+<p>Introduce los cuatro datos necesarios para resolver el ejercicio.</p>
+<div class="grid">
+<div><label>Velocidad inicial (m/s)</label><input id="mruv-vi" type="number" step="any" placeholder="v₀"></div>
+<div><label>Velocidad final (m/s)</label><input id="mruv-vf" type="number" step="any" placeholder="vf"></div>
+<div><label>Altura / desplazamiento (m)</label><input id="mruv-d" type="number" step="any" placeholder="d"></div>
+<div><label>Tiempo (s)</label><input id="mruv-t" type="number" step="any" placeholder="t"></div>
+</div>
+<div class="formula">a = (vf - v₀) / t</div>
+<div class="formula">a = 2(d - v₀t) / t²</div>
+</div>
+
+<!-- OTROS PROBLEMAS -->
+<div id="other-fields" style="display:none">
+<div class="grid">
+<div><label id="other-label-a">Dato A</label><input id="other-a" type="number" step="any"></div>
+<div><label id="other-label-b">Dato B</label><input id="other-b" type="number" step="any"></div>
+<div id="other-c-wrap"><label id="other-label-c">Dato C</label><input id="other-c" type="number" step="any"></div>
+</div>
+</div>
+
+<label>Enunciado del ejercicio (opcional)</label>
 <textarea id="statement" placeholder="Escribe aquí el problema..."></textarea>
-
-<div class="grid" id="input-grid">
-<div><label id="label-a">Velocidad inicial (m/s)</label><input id="val-a" type="number" step="any"></div>
-<div><label id="label-b">Aceleración (m/s²)</label><input id="val-b" type="number" step="any"></div>
-<div><label id="label-c">Tiempo (s)</label><input id="val-c" type="number" step="any"></div>
-</div>
 
 <button class="btn" id="solve">Calcular resultado</button>
 <button class="btn secondary" id="clear">Limpiar</button>
@@ -161,7 +186,13 @@ main{padding:15px 12px}
 <!-- FÓRMULAS -->
 <section class="page" id="page-formulas">
 <h2>Biblioteca de fórmulas</h2>
-<p>Fórmulas de referencia para tus ejercicios.</p>
+<p>Consulta las ecuaciones de cada tema.</p>
+
+<div class="card">
+<span class="tag">MRU</span>
+<h3>Movimiento rectilíneo uniforme</h3>
+<div class="formula">v = d / t</div>
+</div>
 
 <div class="card">
 <span class="tag">MRUV · CUADERNO</span>
@@ -234,198 +265,195 @@ main{padding:15px 12px}
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const titles={home:"Bienvenido a Physics Lab",solver:"Resolver ejercicios",images:"Analizar imágenes",formulas:"Biblioteca de fórmulas",trajectory:"Simulador de trayectoria",euler:"Método de Euler"};
+const titles={
+home:"Bienvenido a Physics Lab",
+solver:"Resolver ejercicios",
+images:"Analizar imágenes",
+formulas:"Biblioteca de fórmulas",
+trajectory:"Simulador de trayectoria",
+euler:"Método de Euler"
+};
 
 function go(name){
- if(!titles[name])return;
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
- document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- $("page-title").textContent=titles[name];
- if(name==="trajectory")drawTrajectory();
- window.scrollTo(0,0);
+if(!titles[name])return;
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+$("page-title").textContent=titles[name];
+if(name==="trajectory")drawTrajectory();
+window.scrollTo(0,0);
 }
 document.addEventListener("click",e=>{
- const b=e.target.closest("[data-page],[data-go]");
- if(b)go(b.dataset.page||b.dataset.go);
+const b=e.target.closest("[data-page],[data-go]");
+if(b)go(b.dataset.page||b.dataset.go);
 });
 
-function n(id){return $(""+id).value.trim()===""?NaN:Number($(""+id).value)}
+function n(id){return $(id).value.trim()===""?NaN:Number($(id).value)}
 function f(x){return Number.isFinite(x)?Number(x.toFixed(6)).toString():"No definido"}
 function show(id,title,detail,error=false){
- const el=$(id);
- el.className="result show";
- el.innerHTML="<span class='muted'>"+(error?"REVISAR DATOS":"RESULTADO")+"</span><strong>"+title+"</strong><p>"+detail+"</p>";
+const el=$(id);
+el.className="result show";
+el.innerHTML="<span class='muted'>"+(error?"REVISAR DATOS":"RESULTADO")+"</span><strong>"+title+"</strong><p>"+detail+"</p>";
 }
 
 const topic=$("topic");
-const formula=$("mruv-formula");
-const fields={
- displacement:["Velocidad inicial (m/s)","Aceleración (m/s²)","Tiempo (s)"],
- acceleration:["Velocidad final (m/s)","Velocidad inicial (m/s)","Tiempo (s)"],
- finalvelocity:["Aceleración (m/s²)","Tiempo (s)","Velocidad inicial (m/s)"],
- initialvelocity:["Velocidad final (m/s)","Aceleración (m/s²)","Tiempo (s)"],
- acceleration2:["Distancia (m)","Velocidad inicial (m/s)","Tiempo (s)"],
- accelerationRest:["Distancia (m)","Tiempo (s)","No se necesita"]
-};
-const equations={
- displacement:"d = v₀t + ½at²",
- acceleration:"a = (vf - v₀) / t",
- finalvelocity:"vf = at + v₀",
- initialvelocity:"v₀ = vf - at",
- acceleration2:"a = 2(d - v₀t) / t²",
- accelerationRest:"a = 2d / t²"
-};
-function updateFormula(){
- const key=formula.value;
- $("selected-equation").textContent=equations[key];
- fields[key].forEach((label,i)=>{
-  $("label-"+["a","b","c"][i]).textContent=label;
-  $("val-"+["a","b","c"][i]).disabled=label==="No se necesita";
-  $("val-"+["a","b","c"][i]).value="";
- });
-}
-formula.addEventListener("change",updateFormula);
-updateFormula();
 
-topic.addEventListener("change",()=>{
- $("mruv-controls").style.display=topic.value==="mruv"?"block":"none";
- if(topic.value!=="mruv"){
-  const labels={
-   freefall:["Tiempo (s)","Gravedad (m/s²)","Altura inicial (m)"],
-   force:["Masa (kg)","Aceleración (m/s²)","No se necesita"],
-   ohm:["Corriente (A)","Resistencia (Ω)","No se necesita"],
-   work:["Fuerza (N)","Distancia (m)","Ángulo (grados)"],
-   energy:["Masa (kg)","Velocidad (m/s)","No se necesita"]
-  }[topic.value];
-  labels.forEach((v,i)=>$("label-"+["a","b","c"][i]).textContent=v);
-  $("val-c").disabled=labels[2]==="No se necesita";
- }else updateFormula();
+function updateTopic(){
+const t=topic.value;
+$("mru-fields").style.display=t==="mru"?"block":"none";
+$("mruv-fields").style.display=t==="mruv"?"block":"none";
+$("other-fields").style.display=["mru","mruv"].includes(t)?"none":"block";
+
+const config={
+freefall:["Tiempo (s)","Gravedad (m/s²)","No se necesita"],
+force:["Masa (kg)","Aceleración (m/s²)","No se necesita"],
+ohm:["Corriente (A)","Resistencia (Ω)","No se necesita"],
+work:["Fuerza (N)","Distancia (m)","Ángulo (grados)"],
+energy:["Masa (kg)","Velocidad (m/s)","No se necesita"]
+}[t];
+
+if(config){
+config.forEach((v,i)=>{
+$("other-label-"+["a","b","c"][i]).textContent=v;
 });
+$("other-c-wrap").style.display=config[2]==="No se necesita"?"none":"block";
+$("other-a").value="";
+$("other-b").value="";
+$("other-c").value="";
+}
+}
+topic.addEventListener("change",updateTopic);
+updateTopic();
 
 $("solve").addEventListener("click",()=>{
- const a=n("val-a"),b=n("val-b"),c=n("val-c");
- const t=topic.value;
- let answer="",detail="";
+const t=topic.value;
+let answer="",detail="";
 
- if(t==="mruv"){
-  switch(formula.value){
-   case "displacement":
-    if(![a,b,c].every(Number.isFinite))break;
-    answer=f(a*c+.5*b*c*c)+" m";
-    detail="d = v₀t + ½at² = "+a+" × "+c+" + ½ × "+b+" × "+c+"²";
-    break;
-   case "acceleration":
-    if(![a,b,c].every(Number.isFinite)||c===0)break;
-    answer=f((a-b)/c)+" m/s²";
-    detail="a = (vf - v₀) / t = ("+a+" - "+b+") / "+c;
-    break;
-   case "finalvelocity":
-    if(![a,b,c].every(Number.isFinite))break;
-    answer=f(a*b+c)+" m/s";
-    detail="vf = at + v₀ = "+a+" × "+b+" + "+c;
-    break;
-   case "initialvelocity":
-    if(![a,b,c].every(Number.isFinite))break;
-    answer=f(a-b*c)+" m/s";
-    detail="v₀ = vf - at = "+a+" - "+b+" × "+c;
-    break;
-   case "acceleration2":
-    if(![a,b,c].every(Number.isFinite)||c===0)break;
-    answer=f(2*(a-b*c)/(c*c))+" m/s²";
-    detail="a = 2(d - v₀t) / t² = 2 × ("+a+" - "+b+" × "+c+") / "+c+"²";
-    break;
-   case "accelerationRest":
-    if(!Number.isFinite(a)||!Number.isFinite(b)||b===0)break;
-    answer=f(2*a/(b*b))+" m/s²";
-    detail="a = 2d / t² = 2 × "+a+" / "+b+"²";
-    break;
-  }
- }else if(t==="freefall"&&a>=0&&b>0){
-  answer=f(.5*b*a*a)+" m";
-  detail="h = ½gt²";
- }else if(t==="force"&&a>=0&&Number.isFinite(b)){
-  answer=f(a*b)+" N";detail="F = m × a";
- }else if(t==="ohm"&&Number.isFinite(a)&&Number.isFinite(b)){
-  answer=f(a*b)+" V";detail="V = I × R";
- }else if(t==="work"&&Number.isFinite(a)&&Number.isFinite(b)){
-  const angle=Number.isFinite(c)?c:0;
-  answer=f(a*b*Math.cos(angle*Math.PI/180))+" J";detail="W = F × d × cos(θ)";
- }else if(t==="energy"&&a>=0&&Number.isFinite(b)){
-  answer=f(.5*a*b*b)+" J";detail="Ec = ½mv²";
- }
- if(!answer)return show("solver-result","Datos incompletos o incorrectos","Revisa los valores. El tiempo no puede ser cero en las fórmulas que lo utilizan.",true);
- show("solver-result","Resultado: "+answer,detail);
+if(t==="mru"){
+const d=n("mru-d"),time=n("mru-t");
+if(!(Number.isFinite(d)&&d>=0&&Number.isFinite(time)&&time>0))
+return show("solver-result","Datos incompletos","Introduce una distancia válida y un tiempo mayor que cero.",true);
+answer=f(d/time)+" m/s";
+detail="Velocidad = distancia / tiempo = "+d+" / "+time+".";
+}
+
+else if(t==="mruv"){
+const vi=n("mruv-vi"),vf=n("mruv-vf"),d=n("mruv-d"),time=n("mruv-t");
+
+if(![vi,vf,d,time].every(Number.isFinite)||time<=0)
+return show("solver-result","Datos incompletos","Debes introducir velocidad inicial, velocidad final, altura o desplazamiento y tiempo. El tiempo debe ser mayor que cero.",true);
+
+const a1=(vf-vi)/time;
+const a2=2*(d-vi*time)/(time*time);
+const expected=vi*time+.5*a1*time*time;
+const difference=Math.abs(d-expected);
+const consistent=difference<0.01*Math.max(1,Math.abs(d));
+
+answer="Aceleración 1: "+f(a1)+" m/s²";
+detail=
+"Fórmula 1: a = (vf - v₀) / t = ("+vf+" - "+vi+") / "+time+
+" = "+f(a1)+" m/s².<br><br>"+
+"Fórmula 2: a = 2(d - v₀t) / t² = 2("+d+" - "+vi+" × "+time+") / "+time+"² = "+f(a2)+" m/s².<br><br>"+
+"Comprobación del desplazamiento: "+f(expected)+" m. Desplazamiento introducido: "+f(d)+" m.<br><br>"+
+(consistent?
+"Los datos son compatibles aproximadamente con las ecuaciones del MRUV.":
+"Los datos no coinciden con las dos ecuaciones. Revisa los valores, las unidades y el enunciado.");
+show("solver-result",answer,detail,!consistent);
+return;
+}
+
+else{
+const a=n("other-a"),b=n("other-b"),c=n("other-c");
+if(t==="freefall"&&a>=0&&b>0){
+answer=f(.5*b*a*a)+" m";detail="h = ½gt².";
+}
+else if(t==="force"&&a>=0&&Number.isFinite(b)){
+answer=f(a*b)+" N";detail="F = m × a.";
+}
+else if(t==="ohm"&&Number.isFinite(a)&&Number.isFinite(b)){
+answer=f(a*b)+" V";detail="V = I × R.";
+}
+else if(t==="work"&&Number.isFinite(a)&&Number.isFinite(b)){
+const angle=Number.isFinite(c)?c:0;
+answer=f(a*b*Math.cos(angle*Math.PI/180))+" J";detail="W = F × d × cos(θ).";
+}
+else if(t==="energy"&&a>=0&&Number.isFinite(b)){
+answer=f(.5*a*b*b)+" J";detail="Ec = ½mv².";
+}
+}
+if(!answer)return show("solver-result","Datos incorrectos","Revisa los valores introducidos.",true);
+show("solver-result","Resultado: "+answer,detail);
 });
+
 $("clear").addEventListener("click",()=>{
- ["statement","val-a","val-b","val-c"].forEach(id=>$(id).value="");
- $("solver-result").className="result";
+["statement","mru-d","mru-t","mruv-vi","mruv-vf","mruv-d","mruv-t","other-a","other-b","other-c"].forEach(id=>$(id).value="");
+$("solver-result").className="result";
 });
 
 $("image-input").addEventListener("change",e=>{
- const file=e.target.files[0];if(!file)return;
- $("image-preview").src=URL.createObjectURL(file);
- $("image-preview").style.display="block";
+const file=e.target.files[0];if(!file)return;
+$("image-preview").src=URL.createObjectURL(file);
+$("image-preview").style.display="block";
 });
 $("send-image").addEventListener("click",()=>{
- $("statement").value=$("image-text").value;
- go("solver");
+$("statement").value=$("image-text").value;
+go("solver");
 });
 
 function drawTrajectory(){
- const canvas=$("trajectory-canvas"),ctx=canvas.getContext("2d");
- const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);
- ctx.strokeStyle="#20364d";
- for(let x=50;x<w;x+=50){ctx.beginPath();ctx.moveTo(x,10);ctx.lineTo(x,h-30);ctx.stroke();}
- const v=n("speed"),deg=n("angle"),g=n("gravity");
- if(!(v>=0&&deg>=0&&deg<=90&&g>0))return;
- const rad=deg*Math.PI/180,vx=v*Math.cos(rad),vy=v*Math.sin(rad);
- const time=2*vy/g,range=vx*time,maxH=vy*vy/(2*g);
- $("max-height").textContent=f(maxH)+" m";
- $("range").textContent=f(range)+" m";
- $("flight-time").textContent=f(time)+" s";
- const scale=Math.min((w-75)/Math.max(range,1),(h-55)/Math.max(maxH*1.2,1));
- ctx.strokeStyle="#4bd9eb";ctx.lineWidth=3;ctx.beginPath();
- for(let i=0;i<=100;i++){
-  const t=time*i/100,x=vx*t,y=vy*t-.5*g*t*t;
-  const px=38+x*scale,py=h-26-y*scale;
-  if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
- }
- ctx.stroke();
+const canvas=$("trajectory-canvas"),ctx=canvas.getContext("2d");
+const w=canvas.width,h=canvas.height;
+ctx.clearRect(0,0,w,h);
+ctx.strokeStyle="#20364d";
+for(let x=50;x<w;x+=50){ctx.beginPath();ctx.moveTo(x,10);ctx.lineTo(x,h-30);ctx.stroke();}
+const v=n("speed"),deg=n("angle"),g=n("gravity");
+if(!(v>=0&&deg>=0&&deg<=90&&g>0))return;
+const rad=deg*Math.PI/180,vx=v*Math.cos(rad),vy=v*Math.sin(rad);
+const time=2*vy/g,range=vx*time,maxH=vy*vy/(2*g);
+$("max-height").textContent=f(maxH)+" m";
+$("range").textContent=f(range)+" m";
+$("flight-time").textContent=f(time)+" s";
+const scale=Math.min((w-75)/Math.max(range,1),(h-55)/Math.max(maxH*1.2,1));
+ctx.strokeStyle="#4bd9eb";ctx.lineWidth=3;ctx.beginPath();
+for(let i=0;i<=100;i++){
+const t=time*i/100,x=vx*t,y=vy*t-.5*g*t*t;
+const px=38+x*scale,py=h-26-y*scale;
+if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+}
+ctx.stroke();
 }
 $("simulate").addEventListener("click",drawTrajectory);
 ["speed","angle","gravity"].forEach(id=>$(id).addEventListener("change",drawTrajectory));
 
 function evaluate(expr,x,y){
- let s=expr.toLowerCase().replace(/\s+/g,"").replace(/\^/g,"**");
- if(!/^[0-9xy+\-*/().,a-z_*]+$/.test(s))throw Error("Caracteres no permitidos.");
- const allowed=["sin","cos","tan","sqrt","exp","log","abs","pi","e"];
- const words=s.match(/[a-z]+/g)||[];
- if(words.some(w=>!["x","y",...allowed].includes(w)))throw Error("Función no permitida.");
- s=s.replace(/\bpi\b/g,"Math.PI").replace(/\be\b/g,"Math.E");
- allowed.slice(0,7).forEach(k=>s=s.replace(new RegExp("\\b"+k+"\\b","g"),"Math."+k));
- const value=Function("x","y",'"use strict";return ('+s+');')(x,y);
- if(!Number.isFinite(value))throw Error("Resultado no válido.");
- return value;
+let s=expr.toLowerCase().replace(/\s+/g,"").replace(/\^/g,"**");
+if(!/^[0-9xy+\-*/().,a-z_*]+$/.test(s))throw Error("Caracteres no permitidos.");
+const allowed=["sin","cos","tan","sqrt","exp","log","abs","pi","e"];
+const words=s.match(/[a-z]+/g)||[];
+if(words.some(w=>!["x","y",...allowed].includes(w)))throw Error("Función no permitida.");
+s=s.replace(/\bpi\b/g,"Math.PI").replace(/\be\b/g,"Math.E");
+allowed.slice(0,7).forEach(k=>s=s.replace(new RegExp("\\b"+k+"\\b","g"),"Math."+k));
+const value=Function("x","y",'"use strict";return ('+s+');')(x,y);
+if(!Number.isFinite(value))throw Error("Resultado no válido.");
+return value;
 }
+
 $("run-euler").addEventListener("click",()=>{
- const expr=$("euler-f").value,x0=n("euler-x"),y0=n("euler-y"),h=n("euler-h"),steps=n("euler-n");
- if(!expr||![x0,y0,h,steps].every(Number.isFinite)||h<=0||steps<1||steps>100||!Number.isInteger(steps))
- return show("euler-result","Datos incorrectos","Revisa los valores y el número de pasos.",true);
- try{
-  let x=x0,y=y0;
-  let rows="<tr><td>0</td><td>"+f(x)+"</td><td>"+f(y)+"</td><td>"+f(evaluate(expr,x,y))+"</td></tr>";
-  for(let i=1;i<=steps;i++){
-   const slope=evaluate(expr,x,y);
-   y+=h*slope;x+=h;
-   if(!Number.isFinite(y)||Math.abs(y)>1e100)throw Error("La aproximación creció demasiado.");
-   rows+="<tr><td>"+i+"</td><td>"+f(x)+"</td><td>"+f(y)+"</td><td>"+f(evaluate(expr,x,y))+"</td></tr>";
-  }
-  $("euler-body").innerHTML=rows;
-  show("euler-result","Aproximación final: y = "+f(y),"Se realizaron "+steps+" pasos con h = "+h+".");
- }catch(err){show("euler-result","Error de cálculo",err.message,true);}
+const expr=$("euler-f").value,x0=n("euler-x"),y0=n("euler-y"),h=n("euler-h"),steps=n("euler-n");
+if(!expr||![x0,y0,h,steps].every(Number.isFinite)||h<=0||steps<1||steps>100||!Number.isInteger(steps))
+return show("euler-result","Datos incorrectos","Revisa los valores y el número de pasos.",true);
+try{
+let x=x0,y=y0;
+let rows="<tr><td>0</td><td>"+f(x)+"</td><td>"+f(y)+"</td><td>"+f(evaluate(expr,x,y))+"</td></tr>";
+for(let i=1;i<=steps;i++){
+const slope=evaluate(expr,x,y);
+y+=h*slope;x+=h;
+if(!Number.isFinite(y)||Math.abs(y)>1e100)throw Error("La aproximación creció demasiado.");
+rows+="<tr><td>"+i+"</td><td>"+f(x)+"</td><td>"+f(y)+"</td><td>"+f(evaluate(expr,x,y))+"</td></tr>";
 }
-);
+$("euler-body").innerHTML=rows;
+show("euler-result","Aproximación final: y = "+f(y),"Se realizaron "+steps+" pasos con h = "+h+".");
+}catch(err){show("euler-result","Error de cálculo",err.message,true);}
+});
 })();
 </script>
 </body>
