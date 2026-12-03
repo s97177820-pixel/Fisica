@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>PHYSICS AI 6.0</title>
+<title>PHYSICS AI 6.1</title>
 
 <style>
 :root{
@@ -21,160 +21,72 @@
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{
- margin:0;
- background:linear-gradient(145deg,#101e34,#080d18 55%);
- color:var(--text);
- font-family:Arial,sans-serif;
+ margin:0;background:linear-gradient(145deg,#101e34,#080d18 55%);
+ color:var(--text);font-family:Arial,sans-serif;
 }
-header{
- text-align:center;
- padding:25px 12px 18px;
- border-bottom:1px solid var(--border);
-}
-.logo{
- font-size:27px;
- font-weight:900;
- letter-spacing:3px;
- color:var(--blue);
-}
+header{text-align:center;padding:25px 12px 18px;border-bottom:1px solid var(--border)}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--blue)}
 .logo span{color:white}
 header p{color:var(--muted);font-size:13px}
-
 nav{
- display:flex;
- gap:7px;
- overflow-x:auto;
- padding:12px;
- background:#0b1423;
- position:sticky;
- top:0;
- z-index:10;
- border-bottom:1px solid var(--border);
+ display:flex;gap:7px;overflow-x:auto;padding:12px;
+ background:#0b1423;position:sticky;top:0;z-index:10;
+ border-bottom:1px solid var(--border)
 }
 nav a{
- flex-shrink:0;
- text-decoration:none;
- border:1px solid var(--border);
- background:var(--panel);
- color:var(--text);
- padding:11px 14px;
- border-radius:9px;
- font-size:13px;
+ flex-shrink:0;text-decoration:none;border:1px solid var(--border);
+ background:var(--panel);color:var(--text);padding:11px 14px;
+ border-radius:9px;font-size:13px
 }
 nav a:hover{border-color:var(--blue);color:var(--cyan)}
-
 main{max-width:1000px;margin:auto;padding:18px 13px 50px}
 section{scroll-margin-top:80px;margin-bottom:35px}
 h2{color:var(--cyan);font-size:22px}
 .subtitle{color:var(--muted);font-size:14px;line-height:1.6}
-
 .card{
- background:var(--panel);
- border:1px solid var(--border);
- padding:17px;
- border-radius:14px;
- margin:14px 0;
+ background:var(--panel);border:1px solid var(--border);
+ padding:17px;border-radius:14px;margin:14px 0
 }
-label{
- display:block;
- color:#c9d8ea;
- font-size:13px;
- margin:13px 0 6px;
-}
+label{display:block;color:#c9d8ea;font-size:13px;margin:13px 0 6px}
 input,select,textarea{
- width:100%;
- padding:12px;
- background:#091322;
- border:1px solid #344a68;
- color:white;
- border-radius:9px;
- font-size:15px;
- outline:none;
+ width:100%;padding:12px;background:#091322;
+ border:1px solid #344a68;color:white;border-radius:9px;
+ font-size:15px;outline:none
 }
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 textarea{min-height:130px;resize:vertical}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:12px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 button{
- padding:12px 16px;
- border-radius:9px;
- margin-top:14px;
- cursor:pointer;
- font-weight:bold;
+ padding:12px 16px;border-radius:9px;margin-top:14px;
+ cursor:pointer;font-weight:bold
 }
-.primary{
- background:linear-gradient(90deg,#168bd5,#37c6dc);
- color:#061321;
- border:0;
-}
-.secondary{
- background:#17263b;
- color:white;
- border:1px solid var(--border);
-}
+.primary{background:linear-gradient(90deg,#168bd5,#37c6dc);color:#061321;border:0}
+.secondary{background:#17263b;color:white;border:1px solid var(--border)}
+button:disabled{opacity:.45;cursor:not-allowed}
 button:active{transform:scale(.98)}
-
 .result{
- display:none;
- background:#071c27;
- border:1px solid #235668;
- border-radius:10px;
- padding:15px;
- margin-top:15px;
- line-height:1.8;
- overflow-wrap:anywhere;
+ display:none;background:#071c27;border:1px solid #235668;
+ border-radius:10px;padding:15px;margin-top:15px;
+ line-height:1.8;overflow-wrap:anywhere
 }
 .result strong{color:var(--green)}
 .error{color:var(--red)}
 .muted{font-size:12px;color:var(--muted);line-height:1.6}
-
-.step{
- background:#101f32;
- border:1px solid #29405d;
- border-radius:9px;
- padding:12px;
- margin:9px 0;
-}
+.step{background:#101f32;border:1px solid #29405d;border-radius:9px;padding:12px;margin:9px 0}
 .step h4{color:var(--cyan);margin:0 0 7px}
-.answer{
- border:1px solid var(--green);
- background:#102b2b;
- padding:15px;
- border-radius:10px;
- margin-top:12px;
-}
+.answer{border:1px solid var(--green);background:#102b2b;padding:15px;border-radius:10px;margin-top:12px}
 .answer strong{font-size:20px;color:var(--green)}
-
-.formula{
- background:#0a1525;
- border:1px solid var(--border);
- padding:13px;
- border-radius:9px;
- margin:9px 0;
- line-height:1.8;
-}
-canvas{
- width:100%;
- height:280px;
- display:block;
- background:#07111f;
- border:1px solid var(--border);
- border-radius:10px;
- margin-top:15px;
-}
+.formula{background:#0a1525;border:1px solid var(--border);padding:13px;border-radius:9px;margin:9px 0;line-height:1.8}
+canvas{width:100%;height:280px;display:block;background:#07111f;border:1px solid var(--border);border-radius:10px;margin-top:15px}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
 td,th{border:1px solid var(--border);padding:8px;text-align:center}
 th{color:var(--cyan);background:#15243a}
+.preview{width:100%;max-height:350px;object-fit:contain;border-radius:10px;border:1px solid var(--border)}
+.progressbar{height:7px;background:#1c2e45;border-radius:10px;overflow:hidden;margin-top:12px}
+.progressfill{height:100%;width:0;background:var(--cyan);transition:width .2s}
 footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
-
 @media(max-width:500px){
- .logo{font-size:23px}
- .card{padding:13px}
- h2{font-size:20px}
+ .logo{font-size:23px}.card{padding:13px}h2{font-size:20px}
 }
 </style>
 </head>
@@ -182,7 +94,7 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 <body>
 
 <header>
- <div class="logo">PHYSICS AI <span>6.0</span></div>
+ <div class="logo">PHYSICS AI <span>6.1</span></div>
  <p>Calculadora científica de física y matemáticas</p>
 </header>
 
@@ -197,7 +109,7 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 
 <main>
 
-<!-- CALCULADORA -->
+<!-- 01 CALCULADORA -->
 
 <section id="calculadora">
 <h2>01. Calculadora física</h2>
@@ -207,26 +119,25 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 
 <label>Tipo de ejercicio</label>
 <select id="calcType">
-<option value="mru">MRU</option>
-<option value="mrua">MRUA</option>
-<option value="freefall">Caída libre</option>
-<option value="force">Fuerza</option>
-<option value="weight">Peso</option>
-<option value="kinetic">Energía cinética</option>
-<option value="potential">Energía potencial</option>
-<option value="ohm">Ley de Ohm</option>
-<option value="power">Potencia eléctrica</option>
+ <option value="mru">MRU</option>
+ <option value="mrua">MRUA</option>
+ <option value="freefall">Caída libre</option>
+ <option value="force">Fuerza</option>
+ <option value="weight">Peso</option>
+ <option value="kinetic">Energía cinética</option>
+ <option value="potential">Energía potencial</option>
+ <option value="ohm">Ley de Ohm</option>
+ <option value="power">Potencia eléctrica</option>
 </select>
 
 <div id="calcFields"></div>
-
 <button class="primary" id="calcButton">Calcular</button>
 <div id="calcResult" class="result"></div>
 
 </div>
 </section>
 
-<!-- TRAYECTORIA -->
+<!-- 02 TRAYECTORIA -->
 
 <section id="trayectoria">
 <h2>02. Análisis de trayectoria</h2>
@@ -235,21 +146,20 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 <div class="card">
 <label>Tipo de trayectoria</label>
 <select id="pathType">
-<option value="straight">Rectilínea</option>
-<option value="parabola">Parabólica</option>
-<option value="circle">Circular</option>
-<option value="2d">Desplazamiento en 2D</option>
+ <option value="straight">Rectilínea</option>
+ <option value="parabola">Parabólica</option>
+ <option value="circle">Circular</option>
+ <option value="2d">Desplazamiento en 2D</option>
 </select>
 
 <div id="pathFields"></div>
-
 <button class="primary" id="pathButton">Calcular trayectoria</button>
 <div id="pathResult" class="result"></div>
 <canvas id="graph" width="900" height="350"></canvas>
 </div>
 </section>
 
-<!-- EULER -->
+<!-- 03 EULER -->
 
 <section id="euler">
 <h2>03. Método de Euler</h2>
@@ -257,13 +167,13 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 
 <div class="card">
 <label>Función f(x,y)</label>
-<input id="eFunction" value="x+y">
+<input id="eFunction" value="x+y" placeholder="Ejemplo: x+y">
 
 <div class="grid">
-<div><label>X inicial</label><input id="eX" type="number" value="0" step="any"></div>
-<div><label>Y inicial</label><input id="eY" type="number" value="1" step="any"></div>
-<div><label>Paso h</label><input id="eH" type="number" value="0.1" step="any"></div>
-<div><label>X final</label><input id="eEnd" type="number" value="1" step="any"></div>
+ <div><label>X inicial</label><input id="eX" type="number" value="0" step="any"></div>
+ <div><label>Y inicial</label><input id="eY" type="number" value="1" step="any"></div>
+ <div><label>Paso h</label><input id="eH" type="number" value="0.1" step="any"></div>
+ <div><label>X final</label><input id="eEnd" type="number" value="1" step="any"></div>
 </div>
 
 <button class="primary" id="eButton">Resolver con Euler</button>
@@ -271,7 +181,7 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 </div>
 </section>
 
-<!-- ENUNCIADOS -->
+<!-- 04 ENUNCIADOS -->
 
 <section id="enunciados">
 <h2>04. Enunciados</h2>
@@ -285,251 +195,53 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 </div>
 </section>
 
+<!-- 05 IMAGENES -->
 
-/* RECONOCIMIENTO DE IMAGENES 2.0 */
+<section id="imagenes">
+<h2>05. Reconocimiento de imágenes</h2>
+<p class="subtitle">Sube una fotografía, extrae el texto y detecta los datos físicos.</p>
 
-let selectedImage = null;
-let ocrWorker = null;
-let loadingOCR = null;
+<div class="card">
 
-const imageInput = $("imageFile");
-const preview = $("imagePreview");
-const previewBox = $("previewBox");
-const ocrButton = $("ocrButton");
+<label>Seleccionar fotografía</label>
+<input id="imageFile" type="file" accept="image/*">
 
-function ocrStatus(message){
- show("ocrProgress",message);
-}
+<div id="previewBox" style="display:none;margin-top:15px">
+ <p class="muted">Vista previa de la fotografía</p>
+ <img id="imagePreview" class="preview" alt="Vista previa">
+</div>
 
-imageInput.addEventListener("change",()=>{
- const file=imageInput.files[0];
+<button class="primary" id="ocrButton" disabled>Reconocer ejercicio</button>
 
- selectedImage=null;
- ocrButton.disabled=true;
- previewBox.style.display="none";
- $("recognizedText").value="";
+<div id="ocrProgress" class="result">
+ Preparando reconocimiento...
+</div>
 
- if(!file){
- ocrStatus("No se seleccionó ninguna fotografía.");
- return;
- }
+<div class="progressbar">
+ <div id="ocrProgressFill" class="progressfill"></div>
+</div>
 
- if(!file.type.startsWith("image/")){
- ocrStatus("Selecciona una imagen válida.");
- return;
- }
+<label>Texto reconocido</label>
+<textarea id="recognizedText" placeholder="El texto aparecerá aquí..."></textarea>
 
- if(file.size>12*1024*1024){
- ocrStatus("La imagen supera el límite de 12 MB.");
- return;
- }
+<button class="secondary" id="copyText">Copiar texto</button>
+<button class="secondary" id="sendText">Enviar a enunciados</button>
 
- selectedImage=file;
+<div class="step">
+ <h4>Interpretación automática de datos</h4>
+ <p class="muted">
+ Intenta identificar velocidades, aceleración, desplazamiento y tiempo.
+ Revisa los valores antes de utilizarlos.
+ </p>
+ <button class="primary" id="interpretButton">Interpretar datos físicos</button>
+ <div id="interpretResult" class="result"></div>
+ <button class="secondary" id="fillMRUAButton" disabled>Usar datos en MRUA</button>
+</div>
 
- const url=URL.createObjectURL(file);
- preview.src=url;
- previewBox.style.display="block";
- ocrButton.disabled=false;
+</div>
+</section>
 
- ocrStatus("Fotografía cargada correctamente. Ya puedes reconocer el texto.");
-});
-
-/* Cargar Tesseract */
-
-async function loadOCR(){
-
- if(window.Tesseract)return window.Tesseract;
- if(loadingOCR)return loadingOCR;
-
- loadingOCR=(async()=>{
- const urls=[
- "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
- "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
- ];
-
- for(const url of urls){
- try{
- await new Promise((resolve,reject)=>{
- const script=document.createElement("script");
- script.src=url;
- script.onload=resolve;
- script.onerror=()=>reject(Error("No se pudo cargar el servidor."));
- document.head.appendChild(script);
- });
-
- if(window.Tesseract)return window.Tesseract;
-
- }catch(e){
- console.warn("Error cargando OCR:",e);
- }
- }
-
- throw Error("No se pudo conectar con el servicio de reconocimiento. Comprueba tu conexión.");
- })();
-
- try{
- return await loadingOCR;
- }finally{
- loadingOCR=null;
- }
-}
-
-/* Preparar fotografía */
-
-async function prepareImage(file){
-
- const bitmap=await createImageBitmap(file);
-
- const maxSize=2200;
- const scale=Math.min(1,maxSize/Math.max(bitmap.width,bitmap.height));
-
- const canvas=document.createElement("canvas");
- canvas.width=Math.round(bitmap.width*scale);
- canvas.height=Math.round(bitmap.height*scale);
-
- const ctx=canvas.getContext("2d");
- ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-
- const image=ctx.getImageData(0,0,canvas.width,canvas.height);
- const pixels=image.data;
-
- for(let i=0;i<pixels.length;i+=4){
- const gray=
- .299*pixels[i]+
- .587*pixels[i+1]+
- .114*pixels[i+2];
-
- const contrast=Math.max(0,Math.min(255,
- (gray-128)*1.35+128
- ));
-
- pixels[i]=contrast;
- pixels[i+1]=contrast;
- pixels[i+2]=contrast;
- }
-
- ctx.putImageData(image,0,0);
-
- return canvas;
-}
-
-/* Reconocer fotografía */
-
-ocrButton.addEventListener("click",async()=>{
-
- if(!selectedImage){
- ocrStatus("Primero selecciona una fotografía.");
- return;
- }
-
- ocrButton.disabled=true;
- $("recognizedText").value="";
-
- let worker=null;
-
- try{
-
- ocrStatus("1/4. Cargando motor de reconocimiento...");
-
- const Tesseract=await loadOCR();
-
- ocrStatus("2/4. Mejorando la fotografía...");
-
- const canvas=await prepareImage(selectedImage);
-
- ocrStatus("3/4. Preparando idiomas...");
-
- worker=await Tesseract.createWorker(
- "spa+eng",
- 1,
- {
- logger:m=>{
- if(m.status){
- const progress=m.progress
- ?Math.round(m.progress*100)+"%"
- :"";
- ocrStatus("Reconociendo: "+m.status+" "+progress);
- }
- }
- }
- );
-
- ocrStatus("4/4. Leyendo el ejercicio...");
-
- const result=await worker.recognize(canvas);
-
- const text=result.data.text.trim();
-
- if(!text){
- throw Error("No se detectó texto. Intenta con una fotografía más clara.");
- }
-
- $("recognizedText").value=text;
-
- ocrStatus("¡Reconocimiento completado! Revisa el texto antes de enviarlo a Enunciados.");
-
- }catch(error){
-
- console.error("OCR:",error);
- ocrStatus("Error: "+error.message);
-
- }finally{
-
- if(worker){
- try{
- await worker.terminate();
- }catch(e){
- console.warn(e);
- }
- }
-
- ocrButton.disabled=!selectedImage;
-
- }
-});
-
-/* Copiar texto */
-
-$("copyText").addEventListener("click",async()=>{
-
- const text=$("recognizedText").value;
-
- if(!text){
- ocrStatus("No hay texto para copiar.");
- return;
- }
-
- try{
- await navigator.clipboard.writeText(text);
- ocrStatus("Texto copiado correctamente.");
- }catch(e){
- $("recognizedText").select();
- ocrStatus("Selecciona el texto y utiliza la opción Copiar.");
- }
-
-});
-
-/* Enviar a enunciados */
-
-$("sendText").addEventListener("click",()=>{
-
- const text=$("recognizedText").value.trim();
-
- if(!text){
- ocrStatus("Primero debes reconocer una fotografía.");
- return;
- }
-
- $("statementText").value=text;
-
- location.hash="#enunciados";
-
- $("statementResult").style.display="block";
- $("statementResult").innerHTML=
- "<strong>Ejercicio enviado correctamente.</strong>";
-
-});
-<!-- FORMULAS -->
+<!-- 06 FORMULAS -->
 
 <section id="formulas">
 <h2>06. Biblioteca de fórmulas</h2>
@@ -538,17 +250,21 @@ $("sendText").addEventListener("click",()=>{
 
 </main>
 
-<footer>PHYSICS AI 6.0 · Herramienta educativa</footer>
+<footer>PHYSICS AI 6.1 · Herramienta educativa</footer>
 
 <script>
 "use strict";
 
 const $=id=>document.getElementById(id);
-const fmt=n=>Number.isFinite(n)?Number(n.toFixed(6)).toString():"No definido";
+
+const fmt=n=>Number.isFinite(n)
+ ?Number(n.toFixed(6)).toString()
+ :"No definido";
 
 function read(id){
- const n=Number($(id).value);
- if($(id).value.trim()===""||!Number.isFinite(n))
+ const value=$(id).value;
+ const n=Number(value);
+ if(value.trim()===""||!Number.isFinite(n))
  throw Error("Introduce valores numéricos válidos.");
  return n;
 }
@@ -592,9 +308,12 @@ function solution(data,formula,substitution,result,unit){
  </div>`;
 }
 
-/* MRUA: FORMULAS DEL CUADERNO */
+/* ==================================
+   MRUA: FORMULAS DEL CUADERNO
+================================== */
 
 const mruaMethods={
+
  displacement:{
  label:"Calcular desplazamiento",
  fields:[
@@ -603,13 +322,12 @@ const mruaMethods={
  ["a","Aceleración (m/s²)",2]
  ],
  solve:v=>{
- const d=v.v0*v.t+0.5*v.a*v.t**2;
+ const d=v.v0*v.t+.5*v.a*v.t**2;
  return solution(
  `v₀ = ${v.v0} m/s<br>t = ${v.t} s<br>a = ${v.a} m/s²`,
  "d = v₀ · t + ½ · a · t²",
  `d = ${v.v0}(${v.t}) + ½(${v.a})(${v.t})²`,
- d,"m"
- );
+ d,"m");
  }
  },
 
@@ -627,8 +345,7 @@ const mruaMethods={
  `v_f = ${v.vf} m/s<br>v₀ = ${v.v0} m/s<br>t = ${v.t} s`,
  "a = (v_f - v₀) / t",
  `a = (${v.vf} - ${v.v0}) / ${v.t}`,
- a,"m/s²"
- );
+ a,"m/s²");
  }
  },
 
@@ -645,8 +362,7 @@ const mruaMethods={
  `v₀ = ${v.v0} m/s<br>a = ${v.a} m/s²<br>t = ${v.t} s`,
  "v_f = v₀ + a · t",
  `v_f = ${v.v0} + (${v.a})(${v.t})`,
- vf,"m/s"
- );
+ vf,"m/s");
  }
  },
 
@@ -663,8 +379,7 @@ const mruaMethods={
  `v_f = ${v.vf} m/s<br>a = ${v.a} m/s²<br>t = ${v.t} s`,
  "v₀ = v_f - a · t",
  `v₀ = ${v.vf} - (${v.a})(${v.t})`,
- v0,"m/s"
- );
+ v0,"m/s");
  }
  },
 
@@ -677,13 +392,12 @@ const mruaMethods={
  ],
  solve:v=>{
  if(v.t===0)throw Error("El tiempo no puede ser cero.");
- const a=2*(v.d-v.v0*v.t)/(v.t**2);
+ const a=2*(v.d-v.v0*v.t)/v.t**2;
  return solution(
  `d = ${v.d} m<br>v₀ = ${v.v0} m/s<br>t = ${v.t} s`,
  "a = 2(d - v₀ · t) / t²",
  `a = 2(${v.d} - ${v.v0}(${v.t})) / (${v.t})²`,
- a,"m/s²"
- );
+ a,"m/s²");
  }
  },
 
@@ -695,22 +409,21 @@ const mruaMethods={
  ],
  solve:v=>{
  if(v.t===0)throw Error("El tiempo no puede ser cero.");
- const a=2*v.d/(v.t**2);
+ const a=2*v.d/v.t**2;
  return solution(
  `d = ${v.d} m<br>t = ${v.t} s<br>v₀ = 0 m/s`,
  "a = 2d / t²",
  `a = 2(${v.d}) / (${v.t})²`,
- a,"m/s²"
- );
+ a,"m/s²");
  }
  }
 };
 
 function renderMRUA(){
- const type=$("mruaOperation").value;
- const method=mruaMethods[type];
+ const key=$("mruaOperation").value;
+ const method=mruaMethods[key];
 
- $("calcFields").innerHTML=
+ $("mruaInputs").innerHTML=
  '<div class="grid">'+method.fields.map(f=>
  field("c_"+f[0],f[1],f[2])
  ).join("")+'</div>';
@@ -718,24 +431,23 @@ function renderMRUA(){
  $("calcResult").style.display="none";
 }
 
-/* RESTO DE CALCULADORA */
+/* ==================================
+   CALCULADORA GENERAL
+================================== */
 
 const methods={
+
  mru:{
  fields:[
  ["x0","Posición inicial (m)",0],
  ["v","Velocidad (m/s)",5],
  ["t","Tiempo (s)",4]
  ],
- solve:v=>{
- const d=v.v*v.t;
- return solution(
+ solve:v=>solution(
  `x₀ = ${v.x0} m<br>v = ${v.v} m/s<br>t = ${v.t} s`,
  "x = x₀ + vt",
  `x = ${v.x0} + ${v.v}(${v.t})`,
- v.x0+d,"m"
- );
- }
+ v.x0+v.v*v.t,"m")
  },
 
  freefall:{
@@ -752,8 +464,7 @@ const methods={
  `y₀ = ${v.y0} m<br>v₀ = ${v.v0} m/s<br>t = ${v.t} s<br>g = ${v.g} m/s²`,
  "y = y₀ + v₀t - ½gt²",
  `y = ${v.y0} + ${v.v0}(${v.t}) - ½(${v.g})(${v.t})²`,
- y,"m"
- );
+ y,"m");
  }
  },
 
@@ -761,30 +472,24 @@ const methods={
  fields:[["m","Masa (kg)",10],["a","Aceleración (m/s²)",2]],
  solve:v=>solution(
  `m = ${v.m} kg<br>a = ${v.a} m/s²`,
- "F = ma",
- `F = ${v.m}(${v.a})`,
- v.m*v.a,"N"
- )
+ "F = ma",`F = ${v.m}(${v.a})`,
+ v.m*v.a,"N")
  },
 
  weight:{
  fields:[["m","Masa (kg)",10],["g","Gravedad (m/s²)",9.8]],
  solve:v=>solution(
  `m = ${v.m} kg<br>g = ${v.g} m/s²`,
- "P = mg",
- `P = ${v.m}(${v.g})`,
- v.m*v.g,"N"
- )
+ "P = mg",`P = ${v.m}(${v.g})`,
+ v.m*v.g,"N")
  },
 
  kinetic:{
  fields:[["m","Masa (kg)",2],["v","Velocidad (m/s)",5]],
  solve:v=>solution(
  `m = ${v.m} kg<br>v = ${v.v} m/s`,
- "Ec = ½mv²",
- `Ec = ½(${v.m})(${v.v})²`,
- .5*v.m*v.v**2,"J"
- )
+ "Ec = ½mv²",`Ec = ½(${v.m})(${v.v})²`,
+ .5*v.m*v.v**2,"J")
  },
 
  potential:{
@@ -795,30 +500,24 @@ const methods={
  ],
  solve:v=>solution(
  `m = ${v.m} kg<br>g = ${v.g} m/s²<br>h = ${v.h} m`,
- "Ep = mgh",
- `Ep = ${v.m}(${v.g})(${v.h})`,
- v.m*v.g*v.h,"J"
- )
+ "Ep = mgh",`Ep = ${v.m}(${v.g})(${v.h})`,
+ v.m*v.g*v.h,"J")
  },
 
  ohm:{
  fields:[["I","Corriente (A)",2],["R","Resistencia (Ω)",5]],
  solve:v=>solution(
  `I = ${v.I} A<br>R = ${v.R} Ω`,
- "V = IR",
- `V = ${v.I}(${v.R})`,
- v.I*v.R,"V"
- )
+ "V = IR",`V = ${v.I}(${v.R})`,
+ v.I*v.R,"V")
  },
 
  power:{
  fields:[["V","Voltaje (V)",12],["I","Corriente (A)",2]],
  solve:v=>solution(
  `V = ${v.V} V<br>I = ${v.I} A`,
- "P = VI",
- `P = ${v.V}(${v.I})`,
- v.V*v.I,"W"
- )
+ "P = VI",`P = ${v.V}(${v.I})`,
+ v.V*v.I,"W")
  }
 };
 
@@ -830,14 +529,12 @@ function renderCalc(){
  <label>¿Qué deseas calcular?</label>
  <select id="mruaOperation">
  ${Object.entries(mruaMethods).map(([k,v])=>
- `<option value="${k}">${v.label}</option>`
- ).join("")}
+ `<option value="${k}">${v.label}</option>`).join("")}
  </select>
  <div id="mruaInputs"></div>`;
 
  $("mruaOperation").addEventListener("change",renderMRUA);
  renderMRUA();
- $("calcResult").style.display="none";
  return;
  }
 
@@ -845,8 +542,7 @@ function renderCalc(){
 
  $("calcFields").innerHTML=
  '<div class="grid">'+method.fields.map(f=>
- field("c_"+f[0],f[1],f[2])
- ).join("")+'</div>';
+ field("c_"+f[0],f[1],f[2])).join("")+'</div>';
 
  $("calcResult").style.display="none";
 }
@@ -858,8 +554,7 @@ $("calcButton").addEventListener("click",()=>{
  const type=$("calcType").value;
 
  if(type==="mrua"){
- const key=$("mruaOperation").value;
- const method=mruaMethods[key];
+ const method=mruaMethods[$("mruaOperation").value];
  const v={};
  method.fields.forEach(f=>v[f[0]]=read("c_"+f[0]));
  show("calcResult",method.solve(v));
@@ -869,13 +564,14 @@ $("calcButton").addEventListener("click",()=>{
  const method=methods[type];
  const v={};
  method.fields.forEach(f=>v[f[0]]=read("c_"+f[0]));
-
  show("calcResult",method.solve(v));
 
  }catch(e){fail("calcResult",e);}
 });
 
-/* TRAYECTORIA */
+/* ==================================
+   TRAYECTORIA
+================================== */
 
 function renderPath(){
  const type=$("pathType").value;
@@ -948,9 +644,10 @@ function drawGraph(points){
  points.forEach((p,i)=>
  i?ctx.lineTo(px(p.x),py(p.y)):ctx.moveTo(px(p.x),py(p.y))
  );
- ctx.stroke();
 
+ ctx.stroke();
  ctx.fillStyle="#69e5e8";
+
  [points[0],points[points.length-1]].forEach(p=>{
  ctx.beginPath();
  ctx.arc(px(p.x),py(p.y),5,0,Math.PI*2);
@@ -972,26 +669,29 @@ $("pathButton").addEventListener("click",()=>{
  else if(type==="2d"){
  const x0=read("p_x0"),y0=read("p_y0");
  const x1=read("p_x1"),y1=read("p_y1");
- const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy);
+ const dx=x1-x0,dy=y1-y0;
  pts=[{x:x0,y:y0},{x:x1,y:y1}];
  html=`<strong>ΔX:</strong> ${fmt(dx)} m<br>
  <strong>ΔY:</strong> ${fmt(dy)} m<br>
- <strong>Desplazamiento:</strong> ${fmt(d)} m`;
+ <strong>Desplazamiento:</strong> ${fmt(Math.hypot(dx,dy))} m`;
  }
  else if(type==="circle"){
  const r=read("p_r"),deg=read("p_angle");
  if(r<0)throw Error("El radio no puede ser negativo.");
  const theta=deg*Math.PI/180;
+
  for(let i=0;i<=100;i++){
  const a=theta*i/100;
  pts.push({x:r*Math.cos(a),y:r*Math.sin(a)});
  }
+
  html=`<strong>Longitud del arco:</strong> ${fmt(Math.abs(r*theta))} m<br>
  <strong>Desplazamiento:</strong> ${fmt(2*r*Math.abs(Math.sin(theta/2)))} m`;
  }
  else{
  const v=read("p_v"),deg=read("p_angle");
  const y0=read("p_y0"),g=read("p_g");
+
  if(v<0||g<=0)throw Error("Velocidad no negativa y gravedad positiva.");
 
  const a=deg*Math.PI/180;
@@ -1016,7 +716,9 @@ $("pathButton").addEventListener("click",()=>{
  }catch(e){fail("pathResult",e);}
 });
 
-/* EULER */
+/* ==================================
+   EULER
+================================== */
 
 function evalFunction(source,x,y){
  let s=source.replace(/\s+/g,"").toLowerCase();
@@ -1051,53 +753,3 @@ $("eButton").addEventListener("click",()=>{
  if(n>500)throw Error("Demasiados pasos. Usa un paso mayor.");
 
  let html='<strong>Tabla de aproximaciones</strong><div style="overflow-x:auto"><table><tr><th>Paso</th><th>x</th><th>y</th><th>f(x,y)</th></tr>';
-
- for(let i=0;i<=n;i++){
- const slope=evalFunction(f,x,y);
-
- html+=`<tr><td>${i}</td><td>${fmt(x)}</td><td>${fmt(y)}</td><td>${fmt(slope)}</td></tr>`;
-
- if(i<n){
- const step=h>0?Math.min(h,end-x):Math.max(h,end-x);
- y+=step*slope;
- x+=step;
- }
- }
-
- html+='</table></div><br><strong>Resultado aproximado:</strong> y('+fmt(x)+') = '+fmt(y);
-
- show("eResult",html);
-
- }catch(e){fail("eResult",e);}
-});
-
-/* ENUNCIADOS */
-
-$("saveStatement").addEventListener("click",()=>{
- const t=$("statementText").value.trim();
-
- if(!t){
- show("statementResult",'<span class="error">Escribe un enunciado.</span>');
- return;
- }
-
- show("statementResult","<strong>Texto guardado.</strong><br>"+esc(t));
-});
-
-/* RECONOCIMIENTO DE IMAGENES */
-
-$("ocrButton").addEventListener("click",async()=>{
- const file=$("imageFile").files[0];
-
- if(!file){
- show("ocrResult",'<span class="error">Selecciona una imagen.</span>');
- return;
- }
-
- show("ocrResult","Preparando imagen...");
-
- try{
- if(!window.Tesseract){
- await new Promise((resolve,reject)=>{
- const s=document.createElement("script");
- s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesser
