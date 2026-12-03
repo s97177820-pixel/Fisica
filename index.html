@@ -3,675 +3,745 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>Physics Lab AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>PHYSICS LAB AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <style>
 :root{
-  --bg:#080d18;
-  --surface:#101a2b;
-  --surface2:#16243a;
-  --border:#263952;
-  --blue:#42a5ff;
-  --cyan:#62e3e1;
-  --white:#edf4ff;
-  --muted:#91a4be;
-  --green:#69e5ae;
-  --red:#ff7777;
+  --bg:#080d19;
+  --panel:#111b2d;
+  --panel2:#17243a;
+  --line:#263650;
+  --text:#edf4ff;
+  --muted:#91a4bf;
+  --blue:#55a9ff;
+  --cyan:#53e0e5;
+  --green:#62e6a5;
+  --red:#ff737d;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  line-height:1.55;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
 header{
-  padding:24px 18px;
-  background:linear-gradient(130deg,#101d32,#102d46);
-  border-bottom:1px solid var(--border);
-}
-.brand{
-  max-width:1100px;
-  margin:auto;
-}
-.brand small{
-  color:var(--cyan);
-  letter-spacing:3px;
-  font-weight:bold;
-}
-.brand h1{
-  font-size:29px;
-  margin:5px 0;
-}
-.brand h1 span{color:var(--blue)}
-.brand p{color:var(--muted);margin:0;font-size:13px}
-nav{
+  height:66px;
   display:flex;
-  gap:8px;
-  padding:12px;
-  overflow-x:auto;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  background:#0b1322;
+  border-bottom:1px solid var(--line);
   position:sticky;
   top:0;
-  z-index:20;
-  background:#0b1422;
-  border-bottom:1px solid var(--border);
+  z-index:10;
 }
-nav button{
+.logo{
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+.logo span{color:var(--cyan)}
+.status{
+  color:var(--green);
+  font-size:12px;
+}
+.layout{
+  display:flex;
+  min-height:calc(100vh - 66px);
+}
+.sidebar{
+  width:235px;
   flex-shrink:0;
-  background:var(--surface);
-  color:var(--white);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:10px 14px;
-  cursor:pointer;
+  background:#0b1322;
+  border-right:1px solid var(--line);
+  padding:20px 12px;
 }
-nav button.active{
-  background:#17436b;
-  border-color:var(--blue);
+.nav-title{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  padding:12px;
 }
+.nav-btn{
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  color:#aabbd2;
+  border:1px solid transparent;
+  background:transparent;
+  padding:13px 12px;
+  border-radius:10px;
+  margin-bottom:5px;
+  transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  color:white;
+  background:#182943;
+  border-color:#294666;
+}
+.nav-btn.active{box-shadow:inset 3px 0 var(--cyan)}
 main{
-  max-width:1100px;
-  margin:auto;
-  padding:20px 14px 60px;
+  flex:1;
+  min-width:0;
+  padding:28px;
+  max-width:1500px;
 }
-.page{display:none}
+.page{display:none;animation:appear .22s ease}
 .page.active{display:block}
-h2{color:var(--cyan);font-size:23px}
-h3{color:var(--cyan);font-size:17px}
-p.description{color:var(--muted);font-size:13px}
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:17px;
-  margin:14px 0;
+@keyframes appear{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
 }
+h1{font-size:27px;margin:0 0 9px}
+h2{font-size:19px;margin:0 0 15px}
+p{color:var(--muted);line-height:1.6}
+.subtitle{margin-top:0;margin-bottom:25px}
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
 }
-label{
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  margin:13px 0 6px;
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  min-width:0;
 }
-input,select,textarea{
-  width:100%;
-  background:#091322;
-  border:1px solid #30445e;
-  border-radius:9px;
-  padding:12px;
-  color:white;
-  font-size:15px;
-  outline:none;
+.card-action{
+  transition:.2s;
+  cursor:pointer;
 }
-input:focus,select:focus,textarea:focus{
+.card-action:hover{
+  transform:translateY(-3px);
   border-color:var(--blue);
 }
-textarea{min-height:110px;resize:vertical}
-button.action{
-  background:var(--blue);
-  color:#061322;
+.icon{font-size:27px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{font-size:13px;margin:0}
+.primary,.secondary,.danger{
   border:0;
   border-radius:9px;
   padding:12px 17px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:12px 5px 0 0;
-  min-height:44px;
-}
-button.secondary{
-  background:var(--surface2);
   color:white;
-  border:1px solid var(--border);
+  background:linear-gradient(110deg,#2679d5,#3ca9d8);
+  font-weight:bold;
 }
+.secondary{
+  background:#243750;
+  border:1px solid #39516f;
+}
+.danger{background:#843d49}
 button:disabled{opacity:.5;cursor:not-allowed}
-.output{
-  display:none;
-  margin-top:16px;
-  padding:15px;
-  background:#0a1d2b;
-  border:1px solid #28506b;
-  border-radius:10px;
-  overflow-wrap:anywhere;
-}
-.output.show{display:block}
-.output h3{margin-top:0}
-.answer{
-  padding:13px;
-  background:#10332c;
-  border:1px solid #347b66;
-  border-radius:9px;
-  color:var(--green);
-  font-weight:bold;
-  margin-top:12px;
-}
-.error{color:var(--red)}
-.muted{color:var(--muted);font-size:12px}
-.formula{
-  padding:13px;
-  background:#0b1727;
-  border:1px solid var(--border);
-  border-radius:10px;
-  margin:10px 0;
-}
-.formula strong{color:var(--cyan)}
-.equation{
-  font-size:19px;
-  font-weight:bold;
-  margin:6px 0;
-  overflow-wrap:anywhere;
-}
-.step{
-  border-left:3px solid var(--blue);
-  padding:8px 12px;
-  margin:12px 0;
-  background:#111f32;
-  border-radius:0 8px 8px 0;
-}
-.step strong{color:var(--cyan)}
-.hero{
-  background:linear-gradient(130deg,#122b48,#101a2b);
-  border:1px solid #315174;
-  border-radius:16px;
-  padding:22px;
-}
-.hero h2{margin-top:0}
-.tiles{
+.form-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:10px;
-  margin-top:18px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:13px;
+  margin:18px 0;
 }
-.tile{
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:14px;
-  cursor:pointer;
-  text-align:left;
-  color:white;
-}
-.tile b{display:block;color:var(--cyan);margin-bottom:5px}
-.tile small{color:var(--muted)}
-.preview{
+.field label{
   display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.field input,.field select,.field textarea,
+textarea,input[type=text],input[type=number],select{
   width:100%;
-  max-height:350px;
-  object-fit:contain;
-  background:#050a12;
+  color:white;
+  background:#0b1423;
+  border:1px solid #31445f;
+  border-radius:8px;
+  padding:12px;
+  outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--cyan);
+}
+.result{
+  background:#0c1e2a;
+  border:1px solid #28604f;
+  border-radius:12px;
+  padding:18px;
+  margin-top:18px;
+  display:none;
+}
+.result.show{display:block}
+.result-value{
+  color:var(--green);
+  font-size:25px;
+  font-weight:800;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+.formula{
+  background:#0a1424;
+  border:1px solid var(--line);
+  padding:13px;
+  border-radius:8px;
+  margin:8px 0;
+  color:var(--cyan);
+  overflow-wrap:anywhere;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+canvas{
+  width:100%;
+  background:#081321;
+  border:1px solid var(--line);
+  border-radius:12px;
+  display:block;
+  margin-top:15px;
+}
+#photoPreview{
+  display:block;
+  max-width:100%;
+  max-height:280px;
   border-radius:10px;
-  margin-top:12px;
+  margin-top:15px;
 }
-.progress{
-  height:8px;
-  background:#27364a;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
-}
-.progress div{
-  width:0;
-  height:100%;
-  background:var(--cyan);
-  transition:width .2s;
+pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#d9e9ff;
 }
 table{
   width:100%;
   border-collapse:collapse;
-  margin-top:12px;
+  margin-top:15px;
   font-size:13px;
 }
-td,th{
-  border:1px solid var(--border);
+th,td{
+  border:1px solid var(--line);
   padding:9px;
   text-align:center;
 }
-th{color:var(--cyan)}
-.tablewrap{overflow-x:auto}
-canvas{
-  display:block;
-  width:100%;
-  height:260px;
-  background:#07111f;
-  border:1px solid var(--border);
-  border-radius:10px;
-  margin-top:15px;
-}
+th{background:#17263d}
+td{background:#0e192a}
+.mobile-menu{display:none}
 footer{
-  text-align:center;
+  margin-top:35px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
   color:var(--muted);
-  padding:25px;
-  font-size:12px;
+  font-size:11px;
+}
+@media(max-width:800px){
+  .layout{display:block}
+  .sidebar{
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+    padding:9px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    gap:5px;
+  }
+  .nav-title{display:none}
+  .nav-btn{
+    width:auto;
+    min-width:max-content;
+    margin:0;
+    padding:11px;
+    font-size:12px;
+  }
+  main{padding:19px 14px}
+  header{padding:0 15px}
+  h1{font-size:23px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <header>
- <div class="brand">
-  <small>PHYSICS LAB / EDUCATIONAL SYSTEM</small>
-  <h1>PHYSICS <span>LAB AI</span></h1>
-  <p>Calcula, comprende y resuelve problemas de física.</p>
- </div>
+  <div class="logo">PHYSICS <span>LAB AI</span></div>
+  <div class="status">● SISTEMA ACTIVO</div>
 </header>
 
-<nav id="navigation">
- <button class="active" data-page="inicio">Inicio</button>
- <button data-page="solver">Resolver ejercicios</button>
- <button data-page="camera">Fotografías</button>
- <button data-page="formulas">Fórmulas</button>
- <button data-page="trajectory">Trayectoria</button>
- <button data-page="euler">Euler</button>
+<div class="layout">
+
+<nav class="sidebar" id="navigation">
+  <div class="nav-title">MENÚ PRINCIPAL</div>
+  <button type="button" class="nav-btn active" data-page="home">⌂ Inicio</button>
+  <button type="button" class="nav-btn" data-page="solver">∑ Resolver</button>
+  <button type="button" class="nav-btn" data-page="scanner">▧ Imágenes</button>
+  <button type="button" class="nav-btn" data-page="formulas">∫ Fórmulas</button>
+  <button type="button" class="nav-btn" data-page="trajectory">⌁ Trayectoria</button>
+  <button type="button" class="nav-btn" data-page="euler">∴ Euler</button>
 </nav>
 
 <main>
 
 <!-- INICIO -->
+<section class="page active" id="home">
+  <h1>Centro de Física</h1>
+  <p class="subtitle">Tu espacio de resolución, aprendizaje y simulación física.</p>
 
-<section class="page active" id="inicio">
- <div class="hero">
-  <h2>Laboratorio de física</h2>
-  <p>Un espacio para trabajar con fórmulas, resolver ejercicios y analizar movimientos.</p>
-  <div class="tiles">
-   <button class="tile" data-go="solver">
-    <b>01 / Calculadora</b><small>Resuelve ejercicios paso a paso</small>
-   </button>
-   <button class="tile" data-go="camera">
-    <b>02 / Escáner</b><small>Fotografía y reconocimiento de texto</small>
-   </button>
-   <button class="tile" data-go="formulas">
-    <b>03 / Fórmulas</b><small>Biblioteca de física</small>
-   </button>
-   <button class="tile" data-go="trajectory">
-    <b>04 / Movimiento</b><small>Trayectorias y gráficas</small>
-   </button>
-   <button class="tile" data-go="euler">
-    <b>05 / Euler</b><small>Resolución numérica</small>
-   </button>
-  </div>
- </div>
-
- <div class="card">
-  <h3>¿Qué puedes estudiar?</h3>
   <div class="grid">
-   <div class="formula"><strong>Cinemática</strong><p class="muted">MRU, MRUV, caída libre y lanzamientos.</p></div>
-   <div class="formula"><strong>Dinámica</strong><p class="muted">Fuerzas y leyes de Newton.</p></div>
-   <div class="formula"><strong>Energía</strong><p class="muted">Trabajo, potencia y energía.</p></div>
-   <div class="formula"><strong>Electricidad</strong><p class="muted">Voltaje, resistencia y corriente.</p></div>
+    <div class="card card-action" data-open="solver">
+      <div class="icon">∑</div>
+      <h3>Resolver ejercicios</h3>
+      <p>Calcula problemas de cinemática, dinámica, energía y más.</p>
+    </div>
+    <div class="card card-action" data-open="scanner">
+      <div class="icon">▧</div>
+      <h3>Reconocimiento de imágenes</h3>
+      <p>Extrae el texto de una fotografía de un ejercicio.</p>
+    </div>
+    <div class="card card-action" data-open="formulas">
+      <div class="icon">∫</div>
+      <h3>Biblioteca de fórmulas</h3>
+      <p>Consulta las ecuaciones fundamentales de física.</p>
+    </div>
+    <div class="card card-action" data-open="trajectory">
+      <div class="icon">⌁</div>
+      <h3>Simulador de trayectoria</h3>
+      <p>Observa distintos tipos de movimiento.</p>
+    </div>
+    <div class="card card-action" data-open="euler">
+      <div class="icon">∴</div>
+      <h3>Método de Euler</h3>
+      <p>Resuelve ecuaciones diferenciales numéricamente.</p>
+    </div>
   </div>
- </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>PHYSICS LAB AI</h2>
+    <p>Una herramienta educativa para comprender los procedimientos, trabajar con fórmulas y explorar el comportamiento de los sistemas físicos.</p>
+    <div class="formula">Conocimiento + razonamiento + experimentación</div>
+  </div>
 </section>
 
 <!-- RESOLVER -->
-
 <section class="page" id="solver">
- <h2>Resolver ejercicios</h2>
- <p class="description">Selecciona el tema, la incógnita e introduce los datos conocidos.</p>
+  <h1>Resolver ejercicios</h1>
+  <p class="subtitle">Selecciona un tema, elige la incógnita e introduce los datos conocidos.</p>
 
- <div class="card">
-  <label>Tema de física</label>
-  <select id="topic">
-   <option value="mru">Movimiento rectilíneo uniforme (MRU)</option>
-   <option value="mruv">Movimiento uniformemente variado (MRUV)</option>
-   <option value="caida">Caída libre</option>
-   <option value="vertical">Lanzamiento vertical</option>
-   <option value="fuerza">Segunda ley de Newton</option>
-   <option value="peso">Peso</option>
-   <option value="trabajo">Trabajo mecánico</option>
-   <option value="energiaC">Energía cinética</option>
-   <option value="energiaP">Energía potencial</option>
-   <option value="potencia">Potencia mecánica</option>
-   <option value="ohm">Ley de Ohm</option>
-   <option value="electrica">Potencia eléctrica</option>
-   <option value="densidad">Densidad</option>
-   <option value="presion">Presión</option>
-  </select>
+  <div class="card">
+    <div class="field">
+      <label>TEMA FÍSICO</label>
+      <select id="topic">
+        <option value="mru">Movimiento rectilíneo uniforme (MRU)</option>
+        <option value="mruv">Movimiento uniformemente variado (MRUV)</option>
+        <option value="free">Caída libre</option>
+        <option value="vertical">Lanzamiento vertical</option>
+        <option value="newton">Segunda ley de Newton</option>
+        <option value="weight">Peso</option>
+        <option value="work">Trabajo mecánico</option>
+        <option value="kinetic">Energía cinética</option>
+        <option value="potential">Energía potencial</option>
+        <option value="power">Potencia mecánica</option>
+        <option value="ohm">Ley de Ohm</option>
+        <option value="electric">Potencia eléctrica</option>
+        <option value="density">Densidad</option>
+        <option value="pressure">Presión</option>
+      </select>
+    </div>
 
-  <label>¿Qué deseas calcular?</label>
-  <select id="unknown"></select>
+    <div class="field" style="margin-top:15px">
+      <label>¿QUÉ DESEAS CALCULAR?</label>
+      <select id="unknown"></select>
+    </div>
 
-  <div id="dataFields" class="grid"></div>
+    <div id="inputFields" class="form-grid"></div>
 
-  <button class="action" id="solve">Resolver ejercicio</button>
-  <button class="action secondary" id="clearSolver">Limpiar</button>
+    <button type="button" class="primary" id="calculate">Calcular resultado</button>
+    <button type="button" class="secondary" id="clearSolver">Limpiar</button>
 
-  <div id="solution" class="output"></div>
- </div>
-
- <div class="card">
-  <h3>Enunciado del ejercicio</h3>
-  <textarea id="problem" placeholder="Escribe aquí el enunciado completo..."></textarea>
-  <p class="muted">Puedes utilizar este espacio para conservar el problema que estás resolviendo.</p>
- </div>
+    <div class="result" id="solverResult">
+      <div class="small">RESULTADO</div>
+      <div class="result-value" id="answer"></div>
+      <div class="small">FÓRMULA UTILIZADA</div>
+      <div class="formula" id="usedFormula"></div>
+      <div class="small">SUSTITUCIÓN</div>
+      <div class="formula" id="substitution"></div>
+      <div class="small">PROCEDIMIENTO</div>
+      <pre id="procedure"></pre>
+    </div>
+  </div>
 </section>
 
-<!-- FOTOGRAFÍAS -->
+<!-- ESCÁNER -->
+<section class="page" id="scanner">
+  <h1>Reconocimiento de imágenes</h1>
+  <p class="subtitle">Carga una fotografía o utiliza la cámara para extraer el enunciado.</p>
 
-<section class="page" id="camera">
- <h2>Escáner de ejercicios</h2>
- <p class="description">Toma una fotografía o selecciona una imagen para extraer su texto.</p>
+  <div class="card">
+    <div class="toolbar">
+      <label class="primary">
+        Seleccionar fotografía
+        <input type="file" id="galleryInput" accept="image/*" hidden>
+      </label>
+      <label class="secondary">
+        Abrir cámara
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+      </label>
+    </div>
 
- <div class="card">
-  <label>Tomar fotografía con la cámara</label>
-  <input id="cameraInput" type="file" accept="image/*" capture="environment">
+    <img id="photoPreview" class="hidden" alt="Vista previa">
+    <p class="small" id="ocrStatus">Esperando una imagen.</p>
+    <div class="toolbar">
+      <button type="button" class="primary" id="recognize">Reconocer texto</button>
+      <button type="button" class="secondary" id="clearImage">Eliminar imagen</button>
+    </div>
 
-  <label>O seleccionar desde la galería</label>
-  <input id="galleryInput" type="file" accept="image/*">
-
-  <img id="photoPreview" class="preview" hidden alt="Vista previa del ejercicio">
-
-  <div id="ocrStatus" class="output show">Esperando una fotografía.</div>
-  <div class="progress"><div id="ocrProgress"></div></div>
-
-  <button class="action" id="scan">Reconocer texto</button>
-
-  <label>Texto extraído de la imagen</label>
-  <textarea id="ocrText" placeholder="El texto reconocido aparecerá aquí..."></textarea>
-
-  <button class="action secondary" id="sendProblem">Enviar a ejercicios</button>
-  <button class="action secondary" id="copyOCR">Copiar texto</button>
- </div>
-
- <div class="card">
-  <h3>¿Cómo funciona?</h3>
-  <p class="muted">
-   El reconocimiento OCR convierte los caracteres de la fotografía
-   en texto. Después puedes revisar el enunciado y seleccionar el
-   procedimiento matemático correspondiente.
-  </p>
-  <p class="muted">
-   El OCR necesita conexión a internet para descargar su motor y
-   los archivos de idioma.
-  </p>
- </div>
+    <div class="field">
+      <label>ENUNCIADO RECONOCIDO / EDITABLE</label>
+      <textarea id="recognizedText" rows="7" placeholder="El texto reconocido aparecerá aquí..."></textarea>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="secondary" id="copyText">Copiar texto</button>
+      <button type="button" class="primary" id="sendText">Enviar al solucionador</button>
+    </div>
+  </div>
+  <p class="small">El reconocimiento utiliza Tesseract.js y necesita conexión a internet para cargar sus recursos.</p>
 </section>
 
-<!-- FÓRMULAS -->
-
+<!-- FORMULAS -->
 <section class="page" id="formulas">
- <h2>Biblioteca de fórmulas</h2>
- <p class="description">Consulta las ecuaciones organizadas por disciplina.</p>
-
- <div class="card">
-  <h3>01. Movimiento rectilíneo uniforme (MRU)</h3>
-  <div class="formula"><strong>Posición</strong><div class="equation">x = x₀ + vt</div></div>
-  <div class="formula"><strong>Velocidad</strong><div class="equation">v = d/t</div></div>
-  <div class="formula"><strong>Tiempo</strong><div class="equation">t = d/v</div></div>
- </div>
-
- <div class="card">
-  <h3>02. Movimiento rectilíneo uniformemente variado (MRUV)</h3>
-  <div class="formula"><strong>Desplazamiento</strong><div class="equation">d = v₀t + ½at²</div></div>
-  <div class="formula"><strong>Velocidad final</strong><div class="equation">v_f = v₀ + at</div></div>
-  <div class="formula"><strong>Aceleración</strong><div class="equation">a = (v_f-v₀)/t</div></div>
-  <div class="formula"><strong>Velocidad sin tiempo</strong><div class="equation">v_f² = v₀² + 2ad</div></div>
-  <div class="formula"><strong>Desplazamiento con velocidad media</strong><div class="equation">d = ((v₀+v_f)/2)t</div></div>
-  <div class="formula"><strong>Aceleración desde el reposo</strong><div class="equation">a = 2d/t²</div></div>
-  <div class="formula"><strong>Aceleración a partir del desplazamiento</strong><div class="equation">a = 2(d-v₀t)/t²</div></div>
-  <div class="formula"><strong>Velocidad inicial</strong><div class="equation">v₀ = v_f-at</div></div>
- </div>
-
- <div class="card">
-  <h3>03. Caída libre y lanzamiento vertical</h3>
-  <div class="formula"><strong>Posición vertical</strong><div class="equation">y = y₀ + v₀t - ½gt²</div></div>
-  <div class="formula"><strong>Velocidad</strong><div class="equation">v = v₀-gt</div></div>
-  <div class="formula"><strong>Velocidad sin tiempo</strong><div class="equation">v² = v₀²-2g(y-y₀)</div></div>
-  <div class="formula"><strong>Tiempo de caída desde el reposo</strong><div class="equation">t = √(2h/g)</div></div>
-  <div class="formula"><strong>Altura máxima adicional</strong><div class="equation">H = v₀²/(2g)</div></div>
- </div>
-
- <div class="card">
-  <h3>04. Movimiento parabólico</h3>
-  <div class="formula"><strong>Componente horizontal</strong><div class="equation">vₓ = v₀ cos θ</div></div>
-  <div class="formula"><strong>Componente vertical</strong><div class="equation">vᵧ = v₀ sen θ</div></div>
-  <div class="formula"><strong>Alcance (misma altura)</strong><div class="equation">R = v₀² sen(2θ)/g</div></div>
-  <div class="formula"><strong>Altura máxima</strong><div class="equation">H = v₀² sen²θ/(2g)</div></div>
- </div>
-
- <div class="card">
-  <h3>05. Movimiento circular</h3>
-  <div class="formula"><strong>Velocidad angular</strong><div class="equation">ω = θ/t</div></div>
-  <div class="formula"><strong>Velocidad tangencial</strong><div class="equation">v = ωr</div></div>
-  <div class="formula"><strong>Aceleración centrípeta</strong><div class="equation">aᶜ = v²/r</div></div>
-  <div class="formula"><strong>Período</strong><div class="equation">T = 1/f</div></div>
- </div>
-
- <div class="card">
-  <h3>06. Dinámica</h3>
-  <div class="formula"><strong>Segunda ley de Newton</strong><div class="equation">F = ma</div></div>
-  <div class="formula"><strong>Peso</strong><div class="equation">P = mg</div></div>
-  <div class="formula"><strong>Rozamiento</strong><div class="equation">Fᵣ = μN</div></div>
- </div>
-
- <div class="card">
-  <h3>07. Trabajo, energía y potencia</h3>
-  <div class="formula"><strong>Trabajo</strong><div class="equation">W = Fd cos θ</div></div>
-  <div class="formula"><strong>Energía cinética</strong><div class="equation">Ec = ½mv²</div></div>
-  <div class="formula"><strong>Energía potencial</strong><div class="equation">Ep = mgh</div></div>
-  <div class="formula"><strong>Potencia</strong><div class="equation">P = W/t</div></div>
- </div>
-
- <div class="card">
-  <h3>08. Electricidad</h3>
-  <div class="formula"><strong>Ley de Ohm</strong><div class="equation">V = IR</div></div>
-  <div class="formula"><strong>Potencia eléctrica</strong><div class="equation">P = VI</div></div>
-  <div class="formula"><strong>Potencia alternativa</strong><div class="equation">P = I²R = V²/R</div></div>
- </div>
-
- <div class="card">
-  <h3>09. Fluidos y materia</h3>
-  <div class="formula"><strong>Densidad</strong><div class="equation">ρ = m/V</div></div>
-  <div class="formula"><strong>Presión</strong><div class="equation">p = F/A</div></div>
-  <div class="formula"><strong>Presión hidrostática</strong><div class="equation">p = ρgh</div></div>
- </div>
-
- <div class="card">
-  <h3>10. Método de Euler</h3>
-  <div class="formula"><strong>Fórmula general</strong><div class="equation">yₙ₊₁ = yₙ + h f(xₙ,yₙ)</div></div>
- </div>
+  <h1>Biblioteca de fórmulas</h1>
+  <p class="subtitle">Consulta las principales ecuaciones organizadas por área.</p>
+  <div id="formulaList" class="grid"></div>
 </section>
 
 <!-- TRAYECTORIA -->
-
 <section class="page" id="trajectory">
- <h2>Simulador de trayectoria</h2>
- <p class="description">Calcula y representa diferentes movimientos.</p>
+  <h1>Simulador de trayectoria</h1>
+  <p class="subtitle">Configura el movimiento y observa su representación gráfica.</p>
 
- <div class="card">
-  <label>Movimiento</label>
-  <select id="motion">
-   <option value="horizontal">Movimiento rectilíneo</option>
-   <option value="projectile">Tiro parabólico</option>
-   <option value="circular">Movimiento circular</option>
-  </select>
+  <div class="card">
+    <div class="field">
+      <label>TIPO DE MOVIMIENTO</label>
+      <select id="motionType">
+        <option value="linear">Movimiento rectilíneo</option>
+        <option value="projectile">Movimiento parabólico</option>
+        <option value="circular">Movimiento circular</option>
+      </select>
+    </div>
 
-  <div id="motionFields"></div>
-
-  <button class="action" id="drawMotion">Calcular y representar</button>
-  <div id="motionResult" class="output"></div>
-  <canvas id="motionCanvas" width="900" height="350"></canvas>
- </div>
+    <div id="motionFields" class="form-grid"></div>
+    <button type="button" class="primary" id="simulate">Simular movimiento</button>
+    <canvas id="trajectoryCanvas" width="900" height="420"></canvas>
+    <p class="small" id="motionInfo">Configura los datos para comenzar.</p>
+  </div>
 </section>
 
 <!-- EULER -->
-
 <section class="page" id="euler">
- <h2>Método de Euler</h2>
- <p class="description">Aproxima soluciones de ecuaciones diferenciales de primer orden.</p>
+  <h1>Método de Euler</h1>
+  <p class="subtitle">Aproxima soluciones de ecuaciones diferenciales de primer orden.</p>
 
- <div class="card">
-  <label>Función diferencial f(x,y)</label>
-  <input id="eFunction" value="x+y">
-  <p class="muted">Ejemplos: x+y, 2*x-y, x^2+y, 3*x.</p>
+  <div class="card">
+    <div class="field">
+      <label>ECUACIÓN DIFERENCIAL: dy/dx = f(x,y)</label>
+      <input id="eulerFunction" type="text" value="x + y" placeholder="Ejemplo: x + y">
+    </div>
 
-  <div class="grid">
-   <div><label>x inicial</label><input id="eX" type="number" value="0" step="any"></div>
-   <div><label>y inicial</label><input id="eY" type="number" value="1" step="any"></div>
-   <div><label>Paso h</label><input id="eH" type="number" value="0.1" step="any"></div>
-   <div><label>x final</label><input id="eEnd" type="number" value="1" step="any"></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>VALOR INICIAL DE X</label>
+        <input id="eulerX" type="number" value="0" step="any">
+      </div>
+      <div class="field">
+        <label>VALOR INICIAL DE Y</label>
+        <input id="eulerY" type="number" value="1" step="any">
+      </div>
+      <div class="field">
+        <label>PASO (h)</label>
+        <input id="eulerH" type="number" value="0.1" step="any">
+      </div>
+      <div class="field">
+        <label>NÚMERO DE ITERACIONES</label>
+        <input id="eulerN" type="number" value="10" min="1" max="500">
+      </div>
+    </div>
+
+    <p class="small">Admite x, y, números, +, -, *, /, ^ y funciones matemáticas básicas como sin(x), cos(x), exp(x), sqrt(x) y log(x).</p>
+    <button type="button" class="primary" id="calculateEuler">Calcular método de Euler</button>
+    <div id="eulerResult" class="result"></div>
   </div>
-
-  <button class="action" id="runEuler">Ejecutar método</button>
-  <div id="eulerResult" class="output"></div>
- </div>
 </section>
 
+<footer>PHYSICS LAB AI · Herramienta educativa de física</footer>
 </main>
-
-<footer>
- PHYSICS LAB AI · Plataforma educativa de física
-</footer>
+</div>
+</div>
 
 <script>
 "use strict";
 
-/* NAVEGACIÓN */
+/* =========================================
+   NAVEGACIÓN CENTRAL
+========================================= */
 
-function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+const pages = [...document.querySelectorAll(".page")];
+const navButtons = [...document.querySelectorAll(".nav-btn")];
 
- const section=document.getElementById(page);
- if(!section)return;
+function openPage(pageId){
+  const target = document.getElementById(pageId);
+  if(!target || !target.classList.contains("page")) return;
 
- section.classList.add("active");
- const button=document.querySelector(`nav button[data-page="${page}"]`);
- if(button)button.classList.add("active");
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === pageId);
+  });
 
- window.scrollTo({top:0,behavior:"smooth"});
+  navButtons.forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  if(pageId === "trajectory") drawEmptyCanvas();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll("[data-page]").forEach(b=>{
- b.addEventListener("click",()=>go(b.dataset.page));
+document.getElementById("navigation").addEventListener("click", event => {
+  const button = event.target.closest("[data-page]");
+  if(!button) return;
+  event.preventDefault();
+  openPage(button.dataset.page);
 });
 
-document.querySelectorAll("[data-go]").forEach(b=>{
- b.addEventListener("click",()=>go(b.dataset.go));
+document.addEventListener("click", event => {
+  const shortcut = event.target.closest("[data-open]");
+  if(!shortcut) return;
+  openPage(shortcut.dataset.open);
 });
 
-const $=id=>document.getElementById(id);
-const fmt=n=>Number.isFinite(n)?Number(n.toFixed(7)).toString():"No definido";
+/* =========================================
+   MOTOR DE CÁLCULOS
+========================================= */
 
-function show(id,html){
- $(id).innerHTML=html;
- $(id).classList.add("show");
+const topics = {
+  mru:{
+    label:"MRU",
+    variables:[
+      ["d","Distancia (m)",100],
+      ["v","Velocidad (m/s)",10],
+      ["t","Tiempo (s)",10]
+    ],
+    equations:{
+      d:{f:"d = v × t",calc:a=>a.v*a.t},
+      v:{f:"v = d / t",calc:a=>a.d/a.t},
+      t:{f:"t = d / v",calc:a=>a.d/a.v}
+    }
+  },
+  mruv:{
+    label:"MRUV",
+    variables:[
+      ["v0","Velocidad inicial (m/s)",0],
+      ["vf","Velocidad final (m/s)",20],
+      ["a","Aceleración (m/s²)",2],
+      ["t","Tiempo (s)",10],
+      ["d","Desplazamiento (m)",100]
+    ],
+    equations:{
+      vf:{f:"vf = v0 + a × t",calc:a=>a.v0+a.a*a.t},
+      v0:{f:"v0 = vf - a × t",calc:a=>a.vf-a.a*a.t},
+      a:{f:"a = (vf - v0) / t",calc:a=>(a.vf-a.v0)/a.t},
+      t:{f:"t = (vf - v0) / a",calc:a=>(a.vf-a.v0)/a.a},
+      d:{f:"d = v0 × t + (a × t²) / 2",calc:a=>a.v0*a.t+(a.a*a.t*a.t)/2}
+    }
+  },
+  free:{
+    label:"Caída libre",
+    variables:[
+      ["h","Altura (m)",20],
+      ["t","Tiempo (s)",2],
+      ["g","Gravedad (m/s²)",9.8]
+    ],
+    equations:{
+      h:{f:"h = g × t² / 2",calc:a=>a.g*a.t*a.t/2},
+      t:{f:"t = √(2h/g)",calc:a=>Math.sqrt(2*a.h/a.g)},
+      g:{f:"g = 2h / t²",calc:a=>2*a.h/(a.t*a.t)}
+    }
+  },
+  vertical:{
+    label:"Lanzamiento vertical",
+    variables:[
+      ["v0","Velocidad inicial (m/s)",20],
+      ["vf","Velocidad final (m/s)",0],
+      ["g","Gravedad (m/s²)",9.8],
+      ["t","Tiempo (s)",2],
+      ["h","Altura (m)",20]
+    ],
+    equations:{
+      vf:{f:"vf = v0 - g × t",calc:a=>a.v0-a.g*a.t},
+      v0:{f:"v0 = vf + g × t",calc:a=>a.vf+a.g*a.t},
+      t:{f:"t = (v0 - vf) / g",calc:a=>(a.v0-a.vf)/a.g},
+      h:{f:"h = v0 × t - g × t² / 2",calc:a=>a.v0*a.t-a.g*a.t*a.t/2},
+      g:{f:"g = 2(v0 × t - h) / t²",calc:a=>2*(a.v0*a.t-a.h)/(a.t*a.t)}
+    }
+  },
+  newton:{
+    label:"Segunda ley de Newton",
+    variables:[
+      ["F","Fuerza (N)",20],
+      ["m","Masa (kg)",5],
+      ["a","Aceleración (m/s²)",4]
+    ],
+    equations:{
+      F:{f:"F = m × a",calc:a=>a.m*a.a},
+      m:{f:"m = F / a",calc:a=>a.F/a.a},
+      a:{f:"a = F / m",calc:a=>a.F/a.m}
+    }
+  },
+  weight:{
+    label:"Peso",
+    variables:[
+      ["P","Peso (N)",98],
+      ["m","Masa (kg)",10],
+      ["g","Gravedad (m/s²)",9.8]
+    ],
+    equations:{
+      P:{f:"P = m × g",calc:a=>a.m*a.g},
+      m:{f:"m = P / g",calc:a=>a.P/a.g},
+      g:{f:"g = P / m",calc:a=>a.P/a.m}
+    }
+  },
+  work:{
+    label:"Trabajo mecánico",
+    variables:[
+      ["W","Trabajo (J)",100],
+      ["F","Fuerza (N)",20],
+      ["d","Desplazamiento (m)",5]
+    ],
+    equations:{
+      W:{f:"W = F × d",calc:a=>a.F*a.d},
+      F:{f:"F = W / d",calc:a=>a.W/a.d},
+      d:{f:"d = W / F",calc:a=>a.W/a.F}
+    }
+  },
+  kinetic:{
+    label:"Energía cinética",
+    variables:[
+      ["Ec","Energía cinética (J)",100],
+      ["m","Masa (kg)",5],
+      ["v","Velocidad (m/s)",6.32]
+    ],
+    equations:{
+      Ec:{f:"Ec = m × v² / 2",calc:a=>a.m*a.v*a.v/2},
+      m:{f:"m = 2Ec / v²",calc:a=>2*a.Ec/(a.v*a.v)},
+      v:{f:"v = √(2Ec/m)",calc:a=>Math.sqrt(2*a.Ec/a.m)}
+    }
+  },
+  potential:{
+    label:"Energía potencial",
+    variables:[
+      ["Ep","Energía potencial (J)",196],
+      ["m","Masa (kg)",2],
+      ["g","Gravedad (m/s²)",9.8],
+      ["h","Altura (m)",10]
+    ],
+    equations:{
+      Ep:{f:"Ep = m × g × h",calc:a=>a.m*a.g*a.h},
+      m:{f:"m = Ep / (g × h)",calc:a=>a.Ep/(a.g*a.h)},
+      h:{f:"h = Ep / (m × g)",calc:a=>a.Ep/(a.m*a.g)},
+      g:{f:"g = Ep / (m × h)",calc:a=>a.Ep/(a.m*a.h)}
+    }
+  },
+  power:{
+    label:"Potencia mecánica",
+    variables:[
+      ["P","Potencia (W)",100],
+      ["W","Trabajo (J)",500],
+      ["t","Tiempo (s)",5]
+    ],
+    equations:{
+      P:{f:"P = W / t",calc:a=>a.W/a.t},
+      W:{f:"W = P × t",calc:a=>a.P*a.t},
+      t:{f:"t = W / P",calc:a=>a.W/a.P}
+    }
+  },
+  ohm:{
+    label:"Ley de Ohm",
+    variables:[
+      ["V","Voltaje (V)",12],
+      ["I","Corriente (A)",2],
+      ["R","Resistencia (Ω)",6]
+    ],
+    equations:{
+      V:{f:"V = I × R",calc:a=>a.I*a.R},
+      I:{f:"I = V / R",calc:a=>a.V/a.R},
+      R:{f:"R = V / I",calc:a=>a.V/a.I}
+    }
+  },
+  electric:{
+    label:"Potencia eléctrica",
+    variables:[
+      ["P","Potencia (W)",24],
+      ["V","Voltaje (V)",12],
+      ["I","Corriente (A)",2]
+    ],
+    equations:{
+      P:{f:"P = V × I",calc:a=>a.V*a.I},
+      V:{f:"V = P / I",calc:a=>a.P/a.I},
+      I:{f:"I = P / V",calc:a=>a.P/a.V}
+    }
+  },
+  density:{
+    label:"Densidad",
+    variables:[
+      ["rho","Densidad (kg/m³)",1000],
+      ["m","Masa (kg)",10],
+      ["V","Volumen (m³)",0.01]
+    ],
+    equations:{
+      rho:{f:"ρ = m / V",calc:a=>a.m/a.V},
+      m:{f:"m = ρ × V",calc:a=>a.rho*a.V},
+      V:{f:"V = m / ρ",calc:a=>a.m/a.rho}
+    }
+  },
+  pressure:{
+    label:"Presión",
+    variables:[
+      ["p","Presión (Pa)",100],
+      ["F","Fuerza (N)",20],
+      ["A","Área (m²)",0.2]
+    ],
+    equations:{
+      p:{f:"p = F / A",calc:a=>a.F/a.A},
+      F:{f:"F = p × A",calc:a=>a.p*a.A},
+      A:{f:"A = F / p",calc:a=>a.F/a.p}
+    }
+  }
+};
+
+const topicSelect=document.getElementById("topic");
+const unknownSelect=document.getElementById("unknown");
+const inputFields=document.getElementById("inputFields");
+
+function renderSolver(){
+  const topic=topics[topicSelect.value];
+  unknownSelect.innerHTML="";
+
+  Object.keys(topic.equations).forEach(key=>{
+    const option=document.createElement("option");
+    option.value=key;
+    option.textContent="Calcular "+key;
+    unknownSelect.appendChild(option);
+  });
+
+  renderFields();
 }
 
-function hide(id){
- $(id).classList.remove("show");
-}
-
-function error(id,e){
- show(id,'<span class="error">'+esc(e.message||e)+'</span>');
-}
-
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function value(id){
- const s=$(id).value.trim();
- if(!s)throw Error("Completa los datos solicitados.");
- const n=Number(s);
- if(!Number.isFinite(n))throw Error("Introduce un número válido.");
- return n;
-}
-
-function field(id,label,unit,defaultValue){
- return `<div>
- <label for="${id}">${label} (${unit})</label>
- <input id="${id}" type="number" step="any" value="${defaultValue}">
- </div>`;
-}
-
-function solution(datos,formula,sustitucion,resultado,unidad){
- return `
- <h3>Resolución paso a paso</h3>
- <div class="step"><strong>1. Datos conocidos</strong><br>${datos}</div>
- <div class="step"><strong>2. Fórmula utilizada</strong><br>${formula}</div>
- <div class="step"><strong>3. Sustitución</strong><br>${sustitucion}</div>
- <div class="answer">Resultado: ${fmt(resultado)} ${unidad}</div>
- `;
-}
-
-/* MOTOR DE EJERCICIOS */
-
-const topics={
-
-mru:{
- variables:[
-  ["d","Distancia","m",10],
-  ["v","Velocidad","m/s",5],
-  ["t","Tiempo","s",2]
- ],
- unknowns:["d","v","t"],
- formulas:{
-  d:["d = vt",v=>v.v*v.t,"m",v=>`${v.v} × ${v.t}`],
-  v:["v = d/t",v=>v.d/v.t,"m/s",v=>`${v.d} / ${v.t}`],
-  t:["t = d/v",v=>v.d/v.v,"s",v=>`${v.d} / ${v.v}`]
- }
-},
-
-mruv:{
- variables:[
-  ["v0","Velocidad inicial","m/s",0],
-  ["vf","Velocidad final","m/s",20],
-  ["a","Aceleración","m/s²",2],
-  ["t","Tiempo","s",10],
-  ["d","Desplazamiento","m",100]
- ],
- unknowns:["d","vf","v0","a","t"],
- formulas:{
-  d:["d = v₀t + ½at²",v=>v.v0*v.t+.5*v.a*v.t**2,"m",v=>`${v.v0}(${v.t}) + ½(${v.a})(${v.t})²`],
-  vf:["v_f = v₀ + at",v=>v.v0+v.a*v.t,"m/s",v=>`${v.v0} + ${v.a}(${v.t})`],
-  v0:["v₀ = v_f - at",v=>v.vf-v.a*v.t,"m/s",v=>`${v.vf} - ${v.a}(${v.t})`],
-  a:["a = (v_f-v₀)/t",v=>(v.vf-v.v0)/v.t,"m/s²",v=>`(${v.vf}-${v.v0})/${v.t}`],
-  t:["t = (v_f-v₀)/a",v=>(v.vf-v.v0)/v.a,"s",v=>`(${v.vf}-${v.v0})/${v.a}`]
- }
-},
-
-caida:{
- variables:[
-  ["h","Altura","m",20],
-  ["t","Tiempo","s",2],
-  ["g","Gravedad","m/s²",9.8]
- ],
- unknowns:["h","t","vf"],
- formulas:{
-  h:["h = ½gt²",v=>.5*v.g*v.t**2,"m",v=>`½(${v.g})(${v.t})²`],
-  t:["t = √(2h/g)",v=>Math.sqrt(2*v.h/v.g),"s",v=>`√(2(${v.h})/${v.g})`],
-  vf:["v = gt",v=>v.g*v.t,"m/s",v=>`${v.g}(${v.t})`]
- }
-},
-
-vertical:{
- variables:[
-  ["v0","Velocidad inicial","m/s",20],
-  ["t","Tiempo","s",2],
-  ["g","Gravedad","m/s²",9.8],
-  ["h","Altura","m",10]
- ],
- unknowns:["vf","h","hmax"],
- formulas:{
-  vf:["v = v₀ - gt",v=>v.v0-v.g*v.t,"m/s",v=>`${v.v0}-${v.g}(${v.t})`],
-  h:["h = v₀t - ½gt²",v=>v.v0*v.t-.5*v.g*v.t**2,"m",v=>`${v.v0}(${v.t})-½(${v.g})(${v.t})²`],
-  hmax:["H = v₀²/(2g)",v=>v.v0**2/(2*v.g),"m",v=>`${v.v0}²/(2(${v.g}))`]
- }
-},
-
-fuerza:{
- variables:[["m","Masa","kg",10],["a","Aceleración","m/s²",2]],
- unknowns:["F","m","a"],
- formulas:{
-  F:["F = ma",v=>v.m*v.a,"N",v=>`${v.m}(${v.a})`],
-  m:["m = F/a",v=>v.F/v.a,"kg",v=>`${v.F}/${v.a}`],
-  a:["a = F/m
+function renderFields(){
+  const topic=topics[topicSelect.value];
+  const unknown=un
