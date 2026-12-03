@@ -285,28 +285,250 @@ footer{text-align:center;color:#647c98;font-size:12px;padding:20px}
 </div>
 </section>
 
-<!-- IMAGENES -->
 
-<section id="imagenes">
-<h2>05. Reconocimiento de imágenes</h2>
-<p class="subtitle">Extrae texto de una fotografía de un ejercicio. Requiere internet.</p>
+/* RECONOCIMIENTO DE IMAGENES 2.0 */
 
-<div class="card">
-<label>Seleccionar fotografía</label>
-<input id="imageFile" type="file" accept="image/*">
+let selectedImage = null;
+let ocrWorker = null;
+let loadingOCR = null;
 
-<button class="primary" id="ocrButton">Reconocer texto</button>
+const imageInput = $("imageFile");
+const preview = $("imagePreview");
+const previewBox = $("previewBox");
+const ocrButton = $("ocrButton");
 
-<div id="ocrResult" class="result"></div>
+function ocrStatus(message){
+ show("ocrProgress",message);
+}
 
-<label>Texto reconocido</label>
-<textarea id="recognizedText" placeholder="Aquí aparecerá el texto..."></textarea>
+imageInput.addEventListener("change",()=>{
+ const file=imageInput.files[0];
 
-<button class="secondary" id="copyText">Copiar texto</button>
-<button class="secondary" id="sendText">Enviar a enunciados</button>
-</div>
-</section>
+ selectedImage=null;
+ ocrButton.disabled=true;
+ previewBox.style.display="none";
+ $("recognizedText").value="";
 
+ if(!file){
+ ocrStatus("No se seleccionó ninguna fotografía.");
+ return;
+ }
+
+ if(!file.type.startsWith("image/")){
+ ocrStatus("Selecciona una imagen válida.");
+ return;
+ }
+
+ if(file.size>12*1024*1024){
+ ocrStatus("La imagen supera el límite de 12 MB.");
+ return;
+ }
+
+ selectedImage=file;
+
+ const url=URL.createObjectURL(file);
+ preview.src=url;
+ previewBox.style.display="block";
+ ocrButton.disabled=false;
+
+ ocrStatus("Fotografía cargada correctamente. Ya puedes reconocer el texto.");
+});
+
+/* Cargar Tesseract */
+
+async function loadOCR(){
+
+ if(window.Tesseract)return window.Tesseract;
+ if(loadingOCR)return loadingOCR;
+
+ loadingOCR=(async()=>{
+ const urls=[
+ "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+ "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
+ ];
+
+ for(const url of urls){
+ try{
+ await new Promise((resolve,reject)=>{
+ const script=document.createElement("script");
+ script.src=url;
+ script.onload=resolve;
+ script.onerror=()=>reject(Error("No se pudo cargar el servidor."));
+ document.head.appendChild(script);
+ });
+
+ if(window.Tesseract)return window.Tesseract;
+
+ }catch(e){
+ console.warn("Error cargando OCR:",e);
+ }
+ }
+
+ throw Error("No se pudo conectar con el servicio de reconocimiento. Comprueba tu conexión.");
+ })();
+
+ try{
+ return await loadingOCR;
+ }finally{
+ loadingOCR=null;
+ }
+}
+
+/* Preparar fotografía */
+
+async function prepareImage(file){
+
+ const bitmap=await createImageBitmap(file);
+
+ const maxSize=2200;
+ const scale=Math.min(1,maxSize/Math.max(bitmap.width,bitmap.height));
+
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.round(bitmap.width*scale);
+ canvas.height=Math.round(bitmap.height*scale);
+
+ const ctx=canvas.getContext("2d");
+ ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+
+ const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const pixels=image.data;
+
+ for(let i=0;i<pixels.length;i+=4){
+ const gray=
+ .299*pixels[i]+
+ .587*pixels[i+1]+
+ .114*pixels[i+2];
+
+ const contrast=Math.max(0,Math.min(255,
+ (gray-128)*1.35+128
+ ));
+
+ pixels[i]=contrast;
+ pixels[i+1]=contrast;
+ pixels[i+2]=contrast;
+ }
+
+ ctx.putImageData(image,0,0);
+
+ return canvas;
+}
+
+/* Reconocer fotografía */
+
+ocrButton.addEventListener("click",async()=>{
+
+ if(!selectedImage){
+ ocrStatus("Primero selecciona una fotografía.");
+ return;
+ }
+
+ ocrButton.disabled=true;
+ $("recognizedText").value="";
+
+ let worker=null;
+
+ try{
+
+ ocrStatus("1/4. Cargando motor de reconocimiento...");
+
+ const Tesseract=await loadOCR();
+
+ ocrStatus("2/4. Mejorando la fotografía...");
+
+ const canvas=await prepareImage(selectedImage);
+
+ ocrStatus("3/4. Preparando idiomas...");
+
+ worker=await Tesseract.createWorker(
+ "spa+eng",
+ 1,
+ {
+ logger:m=>{
+ if(m.status){
+ const progress=m.progress
+ ?Math.round(m.progress*100)+"%"
+ :"";
+ ocrStatus("Reconociendo: "+m.status+" "+progress);
+ }
+ }
+ }
+ );
+
+ ocrStatus("4/4. Leyendo el ejercicio...");
+
+ const result=await worker.recognize(canvas);
+
+ const text=result.data.text.trim();
+
+ if(!text){
+ throw Error("No se detectó texto. Intenta con una fotografía más clara.");
+ }
+
+ $("recognizedText").value=text;
+
+ ocrStatus("¡Reconocimiento completado! Revisa el texto antes de enviarlo a Enunciados.");
+
+ }catch(error){
+
+ console.error("OCR:",error);
+ ocrStatus("Error: "+error.message);
+
+ }finally{
+
+ if(worker){
+ try{
+ await worker.terminate();
+ }catch(e){
+ console.warn(e);
+ }
+ }
+
+ ocrButton.disabled=!selectedImage;
+
+ }
+});
+
+/* Copiar texto */
+
+$("copyText").addEventListener("click",async()=>{
+
+ const text=$("recognizedText").value;
+
+ if(!text){
+ ocrStatus("No hay texto para copiar.");
+ return;
+ }
+
+ try{
+ await navigator.clipboard.writeText(text);
+ ocrStatus("Texto copiado correctamente.");
+ }catch(e){
+ $("recognizedText").select();
+ ocrStatus("Selecciona el texto y utiliza la opción Copiar.");
+ }
+
+});
+
+/* Enviar a enunciados */
+
+$("sendText").addEventListener("click",()=>{
+
+ const text=$("recognizedText").value.trim();
+
+ if(!text){
+ ocrStatus("Primero debes reconocer una fotografía.");
+ return;
+ }
+
+ $("statementText").value=text;
+
+ location.hash="#enunciados";
+
+ $("statementResult").style.display="block";
+ $("statementResult").innerHTML=
+ "<strong>Ejercicio enviado correctamente.</strong>";
+
+});
 <!-- FORMULAS -->
 
 <section id="formulas">
